@@ -107,7 +107,11 @@ provenance in `datalad`; figure generation is a known scaffolding gap (see the w
   (claim vs. proof).
 - Reviewer mode stays constructive, focuses on major points, and respects confidentiality/COI.
 
-## Build/deferral note
-Per the seed-repo constraint, this session ships the **references + this spec** only. Live SKILL.md
-files and the sub-agent definition are created during the hackathon (Phase 2 — workflow plane),
-at which point the `docs/writing/` bundle relocates to `plugins/disseminate/references/writing/`.
+## Implementation status
+Shipped in `plugins/disseminate/`: the five reference guides live under
+`plugins/disseminate/references/writing/`, all six skills (`draft-manuscript`, `draft-review`,
+`draft-meta-analysis`, `review-manuscript`, `polish-prose`, `reporting-checklist`) are live under
+`plugins/disseminate/skills/`, and the `manuscript` sub-agent lives at
+`plugins/disseminate/agents/manuscript.md`. (Note: Müller et al. 2018 Table 1 is published under
+CC BY-NC-ND 4.0 and is therefore catalogued by DOI in `equator-guidelines.md` rather than
+reproduced verbatim.)

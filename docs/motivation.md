@@ -1,8 +1,8 @@
 # Why this exists
 
 > **Status: both planes are built, most capability tools are exercised via locked test environments,
-> and agent-level evaluation has not been run.** Twenty-three plugins, 46 skills (37 planner + 9
-> capability router skills), and 9 agents are on disk, structurally checked, and specified by 23
+> and agent-level evaluation has not been run.** Twenty-three plugins, 50 skills (41 planner + 9
+> capability router skills), and 10 agents are on disk, structurally checked, and specified by 23
 > specs. Every capability has a single-router toolbox (`datalad` 19 verb references, `nipoppy-cli` 4
 > topic references, `containers-cli` 5 job references, `annotate-cli` 4 backend references,
 > `compendium-cli` 4 job references, `archive-cli` 3 backend references, `heudiconv-cli` 3 pass
@@ -237,7 +237,7 @@ science" with that in mind.
 
 | | State |
 |---|---|
-| Workflow plane | **Built.** Six plugins — `project`, `govern`, `curate`, `analyze`, `process`, `disseminate` — and the 37 planner skills beneath them, structurally checked. One, `analyze/literature-search`, is deliberately unbuilt. |
+| Workflow plane | **Built.** Six plugins — `project`, `govern`, `curate`, `analyze`, `process`, `disseminate` — and the 41 planner skills (plus `project/coordinator` and `disseminate/manuscript` agents) beneath them, structurally checked. One, `analyze/literature-search`, is deliberately unbuilt. |
 | Capability plane | **Built, mostly tool-tested, unmeasured at agent level.** All nine capability toolboxes now use a single router skill: `datalad` (19 verb references, plus optional `con-duct` run telemetry), used natively by the main thread; `nipoppy-cli` (0.4.8, 4 topic references); `containers-cli` (5 job references: Dockerfile authoring, Neurodocker recipe generation, ReproNim/containers catalog lookup, OCI build, Apptainer `.sif` conversion); `annotate-cli` (4 backend references: Neurobagel, NIDM, ReproSchema, SNOMED); `compendium-cli` (4 job references: MyST, Jupyter Book, repo2data, MCP bundle scaffold); `archive-cli` (3 backend references: OSF, Zenodo, DataCite); `heudiconv-cli` (3 pass references: inspect, heuristic, convert); `liab-cli` (2 tool references: pyinfra, Forgejo); and `bids-validator` (1 skill). Locked per-tool test environments (`bin/test-envs`) now run real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers), `nipoppy` (`init`, `track-curation`, `status`, `process --simulate`), `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). Production Zenodo, OSF, DataCite, Jupyter Book, `repo2data`, MCP bundle execution, SNOMED lookup and `liab` apply remain unexercised live — and `tests/e2e-smoke.sh` runs the commands skills prescribe rather than an agent driving the skills. Note also that the `containers` Apptainer path cannot run in CI, because apptainer is deliberately not installed there. |
 | Ledger | **Built.** Schema-validated state, with a worked example. Activity is read from commit `DSH-*` lines by `dsh-log`. |
 | Living compendium | **Designed, partly built.** The four artifacts are specified; the coupling is not complete. |

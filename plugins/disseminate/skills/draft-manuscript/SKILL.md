@@ -1,11 +1,14 @@
 ---
 name: draft-manuscript
 description: >
-  Scaffold an IMRaD manuscript for a product and auto-fill the Methods, Data-availability, and
-  provenance sections from the DataLad history and the project ledger. Trigger on "draft the
-  manuscript", "start the paper", "write up the results", "IMRaD scaffold", "methods section",
-  "data availability statement". Produces the paper product's write-up; the science/argument stays
-  the author's.
+  Scaffold an IMRaD primary research manuscript for a product and auto-fill the Methods,
+  Data-availability, and provenance sections from the DataLad history and the project ledger.
+  Trigger on "draft the manuscript", "start the paper", "write up the results", "IMRaD scaffold",
+  "methods section", "data availability statement". Produces the paper product's write-up; the
+  science/argument stays the author's. Do NOT trigger for narrative literature reviews (use
+  disseminate/draft-review), systematic reviews or meta-analyses (use
+  disseminate/draft-meta-analysis), peer review (use disseminate/review-manuscript), or tightening
+  an existing passage (use disseminate/polish-prose).
 plane: workflow
 stamped: [M]
 ---

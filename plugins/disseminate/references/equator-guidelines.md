@@ -16,6 +16,7 @@ about the guideline.
 | Systematic review / meta-analysis | **PRISMA 2020** | yes | [`equator/prisma-2020.md`](equator/prisma-2020.md) |
 | Animal (in vivo) research | **ARRIVE 2.0** | yes | [`equator/arrive-2.0.md`](equator/arrive-2.0.md) |
 | **Neuroimaging methods reporting** | **COBIDAS** | yes | [`cobidas/`](cobidas) — seven tables |
+| Neuroimaging meta-analysis (CBMA/IBMA) | **Müller et al. (2018) Table 1** | no *(CC BY-NC-ND 4.0)* | — (companion to bundled PRISMA 2020 + COBIDAS; see `doi:10.1016/j.neubiorev.2017.11.012`) |
 | Diagnostic accuracy | **STARD** | no | — |
 | Prediction model | **TRIPOD** | no | — |
 | Case report | **CARE** | no | — |
@@ -26,8 +27,15 @@ about the guideline.
   journal whose instructions still name 2010 is behind the guideline, not ahead of it; report against
   2025 and say which version was used.
 - **COBIDAS is a companion, not an alternative.** Use it *alongside* the design guideline — STROBE +
-  COBIDAS for an observational fMRI study — because it covers acquisition, preprocessing, modeling,
-  inference and sharing, which no design guideline does.
+  COBIDAS for an observational fMRI study, or PRISMA 2020 + COBIDAS for a neuroimaging meta-analysis
+  — because it covers acquisition, preprocessing, modeling, inference and sharing, which no design
+  guideline does.
+- **Müller et al. (2018) Table 1 is unbundled by licence.** Published in *Neuroscience &
+  Biobehavioral Reviews* (`doi:10.1016/j.neubiorev.2017.11.012`) under Elsevier's CC BY-NC-ND 4.0
+  user licence (checked 2026-12-17), which is incompatible with verbatim redistribution under this
+  repository's CC BY 4.0 content licence. For neuroimaging meta-analyses, instantiate bundled
+  **PRISMA 2020** and **COBIDAS** verbatim, and point the author to Müller Table 1 at its canonical
+  DOI alongside the original synthesis guidance in `writing/reviews-and-meta-analyses.md`.
 - **Where the bundled text comes from.** Each file names its source and its redistribution basis, and
   each was checked on 2026-09-18. In three cases the licensed source is *not* the one a search
   returns first: the STROBE checklist PDFs on strobe-statement.org carry no licence, and the ARRIVE

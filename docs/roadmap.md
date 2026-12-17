@@ -1,9 +1,9 @@
 # Roadmap
 
-> **Status note:** Nothing listed below is built unless explicitly marked as an existing baseline.
-> What *is* built today is specified in [`openspec/specs/`](../openspec/specs) (23 specs; 23 plugins,
-> 46 skills, 9 agents). Each roadmap phase enters [`openspec/changes/`](../openspec/changes) as a
-> validated OpenSpec change when work begins, and leaves when archived.
+> **Status note:** Nothing listed below is built unless explicitly marked as an existing baseline
+> or `done`. What *is* built today is specified in [`openspec/specs/`](../openspec/specs) (23 specs;
+> 23 plugins, 50 skills, 10 agents). Each roadmap phase enters [`openspec/changes/`](../openspec/changes)
+> as a validated OpenSpec change when work begins, and leaves when archived.
 
 ## Sequenced Implementation Order
 
@@ -13,7 +13,7 @@ dogfoods the manuscript before revisiting packaging helpers.
 
 | Order | Phase | Focus | Key outputs / acceptance criteria |
 |---|---|---|---|
-| **1** | **Manuscript writing skills + `manuscript` sub-agent** | Complete [`docs/writing/SPEC.md`](writing/SPEC.md) | Add `disseminate/draft-review`, `disseminate/draft-meta-analysis`, `disseminate/review-manuscript`, `disseminate/polish-prose`, and the non-pinnable `manuscript` sub-agent loading `plugins/disseminate/references/writing/` |
+| **1** | **Manuscript writing skills + `manuscript` sub-agent** *(done)* | Completed [`docs/writing/SPEC.md`](writing/SPEC.md) | Shipped `disseminate/draft-review`, `disseminate/draft-meta-analysis`, `disseminate/review-manuscript`, `disseminate/polish-prose`, and the non-pinnable `manuscript` sub-agent loading `plugins/disseminate/references/writing/` |
 | **2** | **`analyze/literature-search`** | Complete the last planned workflow skill | Thin BibTeX / metadata helper (PubMed, Semantic Scholar) and bridge to neuroimaging meta-analysis tooling (NiMARE / Neurosynth Compose); never fabricates citations |
 | **3** | **Live tool-test coverage** | Close remaining gaps in `tests/e2e-smoke.sh` | Fix host `myst` exit-1 strict warning in the scaffolded compendium block; add locked envs / live checks for Jupyter Book (v1/v2), `repo2data`, MCP bundle startup + reproduction test harness, local SNOMED OWL lookup, OSF/DataCite sandbox/test paths, and `liab` apply against a disposable container/VM |
 | **4** | **Governance & ledger schema extensions** | Deeper machine-readable governance | Add consent scope & data-use restrictions (GA4GH DUO terms) to `schemas/project.schema.json`; add structured claim/review verdicts bound to product identifiers; evolve `delegates_to` toward richer machine-readable capability descriptors |
@@ -26,14 +26,13 @@ dogfoods the manuscript before revisiting packaging helpers.
 
 ## Phase Details
 
-### Phase 1 — Manuscript writing skills + `manuscript` sub-agent
+### Phase 1 — Manuscript writing skills + `manuscript` sub-agent *(done)*
 - **Source spec:** [`docs/writing/SPEC.md`](writing/SPEC.md)
-- **Already landed:** Writing reference bundle in `plugins/disseminate/references/writing/` (5 guides),
-  citation-grounded `draft-manuscript` and `reporting-checklist`, and 24 primary-source entries in
-  `docs/references/references.bib`.
-- **Remaining:** Implement `draft-review`, `draft-meta-analysis`, `review-manuscript`,
-  `polish-prose`, and the `manuscript` sub-agent in `plugins/disseminate/`, plus structural lint
-  coverage and `bench/tasks/routing-lifecycle.yaml` updates.
+- **Shipped:** Writing reference bundle in `plugins/disseminate/references/writing/` (5 guides),
+  `draft-manuscript`, `draft-review`, `draft-meta-analysis`, `review-manuscript`, `polish-prose`,
+  updated `reporting-checklist` (with Müller Table 1 CC BY-NC-ND 4.0 licensing boundary), the
+  `manuscript` sub-agent in `plugins/disseminate/agents/manuscript.md`, and 6 new routing /
+  near-miss tasks in `bench/tasks/routing-lifecycle.yaml`.
 
 ### Phase 2 — `analyze/literature-search`
 - **Scope:** Lightweight BibTeX/metadata collection (PubMed, Semantic Scholar) and integration hook

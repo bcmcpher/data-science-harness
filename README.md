@@ -2,7 +2,7 @@
 
 A community-driven, harness-agnostic collection of AI assistant configurations for academic data science work — skills, agents, commands, hooks, MCP configs, and planning templates. The content is harness-neutral Markdown; `bin/install.sh` installs to **Claude Code and OpenCode today**, and Cursor, GitHub Copilot, Windsurf and Gemini CLI are the harnesses the format is designed to reach next (see [Install](#install)).
 
-> **Status:** both planes are built — 37 planner skills and 9 capability router skills over 23 plugins / 46 skills / 9 agents, specified by 23 specs in [`openspec/specs/`](openspec/specs). **Every capability now has a single-router toolbox.** Locked per-tool test environments ([`bin/test-envs`](bin/test-envs)) now exercise real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers), `nipoppy`, `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). What remains unexercised live: production Zenodo, OSF and DataCite deposits, Jupyter Book, `repo2data`, MCP bundle execution, SNOMED lookup, `liab` apply — and, above all, **agent-level evaluation** (the e2e suite runs the commands skills prescribe, not an LLM driving them). The [evaluation protocol](docs/evaluation.md) is specified and **unrun**. No number in this repository comes from a measurement. [**Why this exists**](docs/motivation.md) states what is built, what is specified, and what is a gap.
+> **Status:** both planes are built — 41 planner skills and 9 capability router skills over 23 plugins / 50 skills / 10 agents, specified by 23 specs in [`openspec/specs/`](openspec/specs). **Every capability now has a single-router toolbox.** Locked per-tool test environments ([`bin/test-envs`](bin/test-envs)) now exercise real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers), `nipoppy`, `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). What remains unexercised live: production Zenodo, OSF and DataCite deposits, Jupyter Book, `repo2data`, MCP bundle execution, SNOMED lookup, `liab` apply — and, above all, **agent-level evaluation** (the e2e suite runs the commands skills prescribe, not an LLM driving them). The [evaluation protocol](docs/evaluation.md) is specified and **unrun**. No number in this repository comes from a measurement. [**Why this exists**](docs/motivation.md) states what is built, what is specified, and what is a gap.
 
 ---
 
@@ -269,9 +269,9 @@ nothing about *why* or *when* you run them.
 | `curate` | 2, 5, 7 | `raw-to-bids`, `annotate`, `deidentify`, `merge-data`, `gen-data-dict` |
 | `analyze` | 3–5 | `plan-analysis`, `propose-comparison`, `scaffold-analysis`, `run-comparison`, `plot`, `checkpoint`, `manage-product`, `gen-report` |
 | `process` | 2–3 | `run-pipeline` |
-| `disseminate` | 6, 7, 8 | `draft-manuscript`, `reporting-checklist`, `dataset-release`, `publish`, `link-outputs`, `executable-article`, `agent-bundle`, `liab-deploy`, `submission-track` |
+| `disseminate` | 6, 7, 8 | `draft-manuscript`, `draft-review`, `draft-meta-analysis`, `review-manuscript`, `polish-prose`, `reporting-checklist`, `dataset-release`, `publish`, `link-outputs`, `executable-article`, `agent-bundle`, `liab-deploy`, `submission-track` (+ `manuscript` agent) |
 
-37 planner skills across the six. The lists below describe each; one, `analyze/literature-search`, is not yet built.
+41 planner skills across the six. The lists below describe each; one, `analyze/literature-search`, is not yet built.
 
 **`govern`** — Stand up and maintain the administrative + compliance backbone (stage 0 and the Manage & Comply lane).
 - `obligations` — surface and resolve deadlines, compliance requirements, and confirmatory-comparison commitments recorded in the ledger
@@ -317,11 +317,16 @@ nothing about *why* or *when* you run them.
 **`disseminate`** — Turn the finished, provenanced work into publications and living products.
 
 *Classic outputs:*
-- `draft-manuscript` — IMRaD scaffold; auto-fill Methods / Data-availability / provenance from `datalad log` + the ledger
-- `reporting-checklist` — apply the right EQUATOR guideline (CONSORT / STROBE / PRISMA / ARRIVE) or, with the neuro pack, COBIDAS
+- `draft-manuscript` — IMRaD primary-article scaffold; auto-fill Methods / Data-availability / provenance from `datalad log` + the ledger
+- `draft-review` — thesis-driven narrative/literature review scaffold organized by ideas rather than paper-by-paper (Baumeister), with search reporting, methodological convergence, four-conclusion framing, and counterexample pass
+- `draft-meta-analysis` — systematic review / neuroimaging meta-analysis (CBMA/IBMA) scaffold around Müller's ten simple rules, PROSPERO registration, PRISMA flow/metadata tables, CBMA convergence-vs-magnitude caveat, and NiMARE / Neurosynth Compose provenance
+- `review-manuscript` — constructive, section-organized, numbered peer or internal critique (major vs. minor, revision potential, COI/confidentiality); read-only by default
+- `polish-prose` — two-pass macro→micro clarity revision on a selected passage preserving every statistic, citation key, and claim-strength qualifier verbatim
+- `reporting-checklist` — apply the right EQUATOR guideline (CONSORT 2025 / STROBE / PRISMA 2020 / ARRIVE 2.0) and, for neuroimaging, COBIDAS (pointing to unbundled Müller Table 1 by DOI)
 - `dataset-release` — bump `dataset_description.json`, write a BIDS `CHANGES` entry, `datalad` git tag, optional Zenodo DOI (via the `archive` doer)
 - `publish` — push a released product to an archive and record the identifier it returns
 - `submission-track` — record venue, date, status and decision as an append-only `submissions[]` history on the product, so a resubmission does not erase the first venue's outcome. Never records an outcome that has not happened
+- `manuscript` — a text-only workflow **agent** (Author mode + Reviewer mode) loading `references/writing/` as standing context; optional so every skill works standalone
 
 *Living research compendium:*
 - `executable-article` — scaffold a **NeuroLibre-style reproducible preprint**: MyST `myst.yml` + Jupyter Book content, a `binder/` environment from the DataLad container digest, and a `repo2data` file pointing at the OSF/DataLad-published dataset; wire figures to regenerate from the provenanced pipeline. *Delegates to the `compendium` doer, which invokes MyST, resolves each figure's output to the run that produced it, and builds in the project's container — reporting an untraceable figure as `unprovenanced` and a host build as unpinned. `jupyter-book`, `repo2data` and the MCP scaffold all shipped in [`add-compendium-capability`](openspec/changes/archive/2026-09-21-add-compendium-capability).*
@@ -931,8 +936,8 @@ openspec validate --all --strict
 [`openspec/README.md`](openspec/README.md) covers the conventions — including the fact that OpenSpec
 calls a spec folder a "capability", which is *not* this repository's "capability plane".
 
-**Where the harness stands.** Both planes are built. The workflow plane is 37 planner skills across
-six plugins, each naming concrete ledger fields, `DSH-*` commit lines, and delegations; the
+**Where the harness stands.** Both planes are built. The workflow plane is 41 planner skills across
+six plugins (plus two workflow agents: `project/coordinator` and `disseminate/manuscript`), each naming concrete ledger fields, `DSH-*` commit lines, and delegations; the
 capability plane is eight doers, each paired 1:1 with a `*-cli` toolbox, plus the `datalad-cli`
 toolbox the main thread uses natively. Depth across those toolboxes is still uneven by design rather
 than by omission — `datalad` has 19 verb references because a provenance chain has that many

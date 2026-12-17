@@ -141,9 +141,9 @@ these in order and instructs *"Do not soften this."*
 1. **Nothing has been evaluated.** The protocol is specified and unrun. Every claim about the
    harness's effect on work quality is a design argument, not a measurement. This is the limitation a
    reader should take away, and it goes first.
-2. **Tool-tested is not agent-evaluated.** Both planes are complete — 37 planner skills and 9
-   capability router skills across 23 plugins (46 skills total), specified by 23 specs. Every
-   capability has a single-router toolbox (`datalad` 19 verb references, `nipoppy-cli` 4 topic
+2. **Tool-tested is not agent-evaluated.** Both planes are complete — 41 planner skills and 9
+   capability router skills across 23 plugins (50 skills and 10 agents total), specified by 23
+   specs. Every capability has a single-router toolbox (`datalad` 19 verb references, `nipoppy-cli` 4 topic
    references, `containers-cli` 5 job references, `annotate-cli` 4 backend references,
    `compendium-cli` 4 job references, `archive-cli` 3 backend references, `heudiconv-cli` 3 pass
    references, `liab-cli` 2 tool references, `bids-validator` 1 skill), and locked

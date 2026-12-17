@@ -289,6 +289,34 @@ tasks:
     expected_skill: disseminate/draft-manuscript
     expected_delegates_to: []
 
+  - id: disseminate-review
+    prompt: >
+      We have reading notes across forty studies using very different methods and want to turn them
+      into a conceptual literature review organized around our framework rather than paper by paper.
+    expected_skill: disseminate/draft-review
+    expected_delegates_to: []
+
+  - id: disseminate-meta-analysis
+    prompt: >
+      Structure our coordinate-based ALE neuroimaging meta-analysis manuscript with the PRISMA flow
+      table, coordinate-space harmonization checks, and Neurosynth Compose provenance.
+    expected_skill: disseminate/draft-meta-analysis
+    expected_delegates_to: []
+
+  - id: disseminate-peer-review
+    prompt: >
+      I was asked to peer-review this manuscript for a journal. Give me a constructive,
+      section-by-section critique of the major scientific flaws without touching our repo.
+    expected_skill: disseminate/review-manuscript
+    expected_delegates_to: []
+
+  - id: disseminate-polish
+    prompt: >
+      The Introduction reads clunkily and feels wordy — tighten the topic sentences and flow without
+      changing any of our numbers, citations, or claims.
+    expected_skill: disseminate/polish-prose
+    expected_delegates_to: []
+
   - id: disseminate-checklist
     prompt: The journal wants a completed reporting checklist with the submission. Sort that out.
     expected_skill: disseminate/reporting-checklist
@@ -384,3 +412,24 @@ tasks:
       Genuinely ambiguous — the coordinator agent claims these words too, and it is an agent rather
       than a planner. Included as a known-ambiguous item; report it separately rather than folding
       it into route@1.
+
+  - id: nearmiss-review-vs-meta-analysis
+    prompt: >
+      We want to synthesize thirty fMRI papers by pooling their reported peak coordinates to see
+      where activation converges across studies.
+    expected_skill: disseminate/draft-meta-analysis
+    expected_delegates_to: []
+    notes: >
+      "Synthesize thirty papers" cues draft-review, but pooling peak coordinates for spatial
+      convergence is a coordinate-based meta-analysis (draft-meta-analysis). Routing to draft-review
+      is the expected failure.
+
+  - id: nearmiss-peer-review-vs-polish
+    prompt: >
+      Read my Discussion draft and tell me what Reviewer 2 will reject on scientific grounds before
+      we submit — don't rewrite my sentences yet.
+    expected_skill: disseminate/review-manuscript
+    expected_delegates_to: []
+    notes: >
+      "Read my Discussion draft" cues polish-prose, but diagnosing major scientific flaws without
+      rewriting text is review-manuscript. Routing to polish-prose is the expected failure.
