@@ -41,16 +41,21 @@ written down**, recorded in the ledger so the choice is auditable later.
    If the design is ambiguous, ask. A within-subject design analyzed as between-subject is a wrong
    answer that looks like a right one.
 2. **Look at the data's shape, not its values** — column names, dtypes, level counts, group sizes,
-   and missingness per column. Read the data dictionary if one exists
-   (`curate/gen-data-dict` writes it). Report the group sizes you found; if a cell is small, say so.
+   and missingness per column. Choosing models after inspecting outcome distributions opens a
+   data-dependent "garden of forking paths" that inflates false positives (Gelman & Loken, 2014).
+   Read the data dictionary if one exists (`curate/gen-data-dict` writes it). Report the group sizes
+   you found; if a cell is small, flag it explicitly (small samples reduce positive predictive value
+   and exaggerate effect-size estimates; Button et al., 2013).
 3. **Name one recommended approach and at most two alternatives.** For each: what it estimates, the
    design feature that motivates it, and what would make it the wrong choice. Prefer the simplest
-   model that answers the question as asked.
+   model that answers the question as asked, and state the rationale for each covariate explicitly
+   (Nichols et al., 2017, COBIDAS).
 4. **List the assumptions explicitly**, one line each, as things *to be checked* — independence,
    distributional form, homogeneity of variance, linearity, proportional hazards, whatever the
-   approach requires. State how each could be checked, and mark the whole list 🔧.
-5. **State the multiple-comparison situation** — how many tests the plan implies and what would need
-   correcting. Do not pick a correction silently.
+   approach requires (Lang & Altman, 2015, SAMPL; Nichols et al., 2017). State how each could be
+   checked, and mark the whole list 🔧.
+5. **State the multiple-comparison situation** — how many tests the plan implies and what family of
+   tests would need correcting (Nichols et al., 2017). Do not pick a correction silently.
 6. **Save** — run it yourself:
    ```bash
    datalad save -m "$(printf 'plan-analysis: <approach> for <question>; assumptions unchecked\n\nDSH-Op: plan-analysis\nDSH-Stage: analyze')"
@@ -63,17 +68,28 @@ written down**, recorded in the ledger so the choice is auditable later.
 
 - **Never assert that an assumption holds.** This skill lists what the approach requires; it does
   not verify it. "The outcome is approximately normal" is a claim about the data, and the data have
-  not been analyzed yet.
+  not been analyzed yet (Lang & Altman, 2015).
 - **Never report a statistic.** No p-value, effect size, confidence interval, power figure or
-  correlation appears in the output of this skill, whether computed or recalled. A number that
-  arrives before the analysis will be quoted as if it came from one.
+  correlation appears in the output of this skill, whether computed or recalled (Wasserstein &
+  Lazar, 2016; Amrhein, Greenland & McShane, 2019). A number that arrives before the analysis will
+  be quoted as if it came from one.
 - **Never infer the design from column names.** `session`, `visit` or `run` suggest repeated
   measures and may not be; ask rather than guess, because the dependence structure is the thing most
   likely to be wrong and least likely to be noticed.
-- **Do not compute a required sample size and present it as the study's power.** If the user asks,
-  say what a power calculation needs as input and that it is a separate analysis.
+- **Do not compute a required sample size or post-hoc power figure and present it as the study's
+  power.** Observed/post-hoc power is a 1:1 function of the p-value and adds no information (Hoenig
+  & Heisey, 2001); a priori sample-size justification requires explicit design inputs (smallest
+  effect size of interest, variance, alpha/power, or resource/precision bounds; Lakens, 2022) and
+  runs as its own provenanced analysis.
 - Do not select a multiple-comparison correction on the user's behalf; name the situation and the
   options.
 - A recommendation is not a pre-registration. Only `govern/preregister` freezes a plan, and only the
-  user decides the plan is final.
+  user decides the plan is final (Nosek et al., 2018).
 - Run the save yourself; never append to `project.yaml` `log`.
+
+## Sources
+- Gelman & Loken (2014), *Am Sci* 102(6):460–465 (`doi:10.1511/2014.111.460`) — avoiding data-dependent model specification ("garden of forking paths").
+- Wasserstein & Lazar (2016), *Am Stat* 70(2):129–133 (`doi:10.1080/00031305.2016.1154108`) & Amrhein, Greenland & McShane (2019), *Nature* 567:305–307 (`doi:10.1038/d41586-019-00857-9`) — moving beyond threshold-only p-value reporting.
+- Hoenig & Heisey (2001), *Am Stat* 55(1):19–24 (`doi:10.1198/000313001300339897`) & Lakens (2022), *Collabra Psychol* 8(1):33267 (`doi:10.1525/collabra.33267`) — invalidity of post-hoc power and explicit a priori sample-size justification.
+- Button et al. (2013), *Nat Rev Neurosci* 14(5):365–376 (`doi:10.1038/nrn3475`) — reliability risks of small sample cells in neuroscience.
+- Nichols et al. (2017), *Nat Neurosci* 20(3):299–303 (`doi:10.1038/nn.4500`, COBIDAS) & Lang & Altman (2015), *Int J Nurs Stud* 52(1):5–9 (`doi:10.1016/j.ijnurstu.2014.09.006`, SAMPL) — explicit covariate, assumption, and multiple-comparison specification.

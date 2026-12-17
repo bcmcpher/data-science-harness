@@ -54,15 +54,23 @@ each came from — so the results can be reviewed without re-running anything.
 
 ## Constraints
 
-- **No number appears that was not read from a produced output.** Not recomputed from memory of the
-  data, not rounded up from a figure, not carried over from an earlier version of the analysis. A
-  number in a report is quoted downstream as if it had been checked.
-- **A missing result is reported as missing.** `not reported`, `not run`, `failed` — never omitted,
-  never filled with a plausible value, never left implicit. An absent row reads as a pass.
+- **No number appears that was not read from a produced output** (Sandve et al., 2013, Rule 1 &
+  Rule 10). Not recomputed from memory of the data, not rounded up from a figure, not carried over
+  from an earlier version of the analysis. A number in a report is quoted downstream as if it had
+  been checked.
+- **A missing result is reported as missing** (Lang & Altman, 2015, SAMPL; Nichols et al., 2017,
+  COBIDAS). `not reported`, `not run`, `failed` — never omitted, never filled with a plausible
+  value, never left implicit. Report exact denominators, missing counts, and effect/uncertainty
+  estimates alongside any p-values where the outputs contain them. An absent row reads as a pass.
 - **Never state that a result is significant, robust, replicated, or publication-ready**, and never
-  add an interpretation the outputs do not contain. Report what was produced; the researcher decides
-  what it means.
+  add an interpretation the outputs do not contain (Wasserstein & Lazar, 2016; Amrhein, Greenland &
+  McShane, 2019). Report what was produced; the researcher decides what it means.
 - **Never report an assumption as checked** because `analyze/plan-analysis` listed it. The plan lists
   assumptions; the gaps section says which were tested, and the honest answer is usually none.
 - Do not run, re-run or repair an analysis to fill a gap in the report — the gap is the finding.
 - Run every history lookup and the save yourself; never append to `project.yaml` `log`.
+
+## Sources
+- Sandve et al. (2013), *PLOS Comput Biol* 9(10):e1003285 (`doi:10.1371/journal.pcbi.1003285`) — tracking every result back to the exact script, inputs, and version that produced it.
+- Lang & Altman (2015), *Int J Nurs Stud* 52(1):5–9 (`doi:10.1016/j.ijnurstu.2014.09.006`, SAMPL) & Nichols et al. (2017), *Nat Neurosci* 20(3):299–303 (`doi:10.1038/nn.4500`, COBIDAS) — reporting exact statistics, denominators, missingness, and verification status explicitly.
+- Wasserstein & Lazar (2016), *Am Stat* 70(2):129–133 (`doi:10.1080/00031305.2016.1154108`) & Amrhein, Greenland & McShane (2019), *Nature* 567:305–307 (`doi:10.1038/d41586-019-00857-9`) — reporting full estimates and uncertainty without dichotomous significance claims.

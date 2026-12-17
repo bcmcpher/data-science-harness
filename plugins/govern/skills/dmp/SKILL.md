@@ -84,3 +84,7 @@ is a visible gap; an invented one is not.
   requires `resolved_by` naming the action that met it.
 - Record activity in the commit's `DSH-*` lines; never append to `project.yaml` `log`. Save with
   `datalad save` yourself.
+
+## Sources
+- Miksa et al. (2019), *PLOS Comput Biol* 15(3):e1006750 (`doi:10.1371/journal.pcbi.1006750`) — ten principles for machine-actionable data management plans (turning static prose promises into structured, trackable commitments).
+- RDA DMP Common Standard (maDMP): structured topic areas for machine-actionable plans.

@@ -57,3 +57,7 @@ these yourself with `datalad save`, the way you would any other file.
 - Decision records are append-only history — a reversed decision is a *new* file referencing the
   prior one's path, never an edit of it. Save it yourself with `datalad save`; nothing is written to
   `project.yaml` `log`.
+
+## Sources
+- Kazdin (2013), in Prinstein (ed.) *The Portable Mentor*, pp. 145–161 — the *explanation* task in scientific reporting (preserving the rationale behind design and analysis choices for Methods).
+- Sandve et al. (2013), *PLOS Comput Biol* 9(10):e1003285 (`doi:10.1371/journal.pcbi.1003285`) — recording manual steps and methodological decisions alongside computational provenance.

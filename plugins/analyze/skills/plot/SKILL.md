@@ -33,18 +33,28 @@ to the output it was drawn from.
 1. **Locate the outputs to plot** — the comparison branch and the actual result files under
    `derivatives/cmp-<slug>/`. If the expected outputs are absent, stop and say so: the analysis has
    not been run (`analyze/run-comparison`), or it failed.
-2. **Ask what the figure is for.** Exploratory (fast, disposable, no styling budget) and publication
-   (fixed size, embedded fonts, colourblind-safe palette, vector format) have different requirements
-   and the answer changes the script.
-3. **Agree the figure's content** with the user: which variables on which axes, which grouping, what
-   the error bars represent, and what is being claimed. Ask what the error bars are rather than
-   choosing; SD, SE and a 95% CI look identical and mean different things.
+2. **Ask what the figure is for** (Rougier, Droettboom & Bourne, 2014, Rules 1–3). Exploratory
+   (fast, disposable, no styling budget) and publication (built at final print size, embedded
+   fonts, perceptually uniform and colourblind-safe palette — never rainbow/`jet`, Crameri,
+   Shephard & Heron, 2020 — vector format) have different requirements and the answer changes the
+   script.
+3. **Agree the figure's content** with the user: which variables on which axes, which grouping,
+   whether individual observations/distributions are shown rather than summary-only bar charts
+   (Weissgerber et al., 2015), what the error bars represent (ask rather than choosing — SD, SE and
+   a 95% CI look identical and mean different things; Cumming, Fidler & Vaux, 2007), and what
+   message the figure carries (Rougier et al., 2014, Rule 2). For multi-panel publication figures,
+   prefer an **exemplar → population** progression with minimal ink (no cluttering boxes, heavy
+   grids, or decorative backgrounds; Carandini, 2022) and draft figures early as the paper's
+   storyboard (Schwabe et al., 2016).
 4. **Write the figure script** to `code/fig-<slug>.<ext>`. It reads the result files, and only the
-   result files, and writes to `derivatives/cmp-<slug>/figures/`. Apply project-wide styling if the
-   project already has a plotting style; otherwise propose one and keep it in one place so figures
-   stay consistent across comparisons.
+   result files, and writes to `derivatives/cmp-<slug>/figures/`. Do not trust plotting-library
+   defaults blindly (Rougier et al., 2014, Rule 9): apply project-wide styling if the project
+   already has one, otherwise propose a shared style so figures stay consistent across comparisons.
+   Write a standalone caption describing what is plotted, the sample size, error-bar definition, and
+   source file (Rougier et al., 2014, Rule 4; Cumming et al., 2007).
 5. **Run it under provenance** — route to `analyze/run-comparison` with the result files as `-i` and
-   the figure directory as `-o`, so the figure carries the same record as the analysis.
+   the figure directory as `-o`, so the figure carries the same record as the analysis (Sandve et
+   al., 2013).
 6. **Save** — run it yourself:
    ```bash
    datalad save -m "$(printf 'plot: figures for cmp/<slug>\n\nDSH-Op: plot\nDSH-Stage: analyze')" code/fig-<slug>.<ext>
@@ -55,14 +65,29 @@ to the output it was drawn from.
 
 - **Every value on a figure comes from a produced output file.** No recalled numbers, no
   illustrative data, no "example" points, no axis limits chosen to imply a range the data do not
-  cover. If a series is missing, the figure is missing it too.
+  cover (Rougier et al., 2014, Rule 6). If a series is missing, the figure is missing it too.
 - **Never produce a mock-up, sample or placeholder figure.** A plausible-looking chart is
   indistinguishable from a real one at a glance and will be presented as a result. If the data are
   not there, say what is missing instead of drawing something.
+- **Never hide continuous distributions behind bare bar charts when individual data can be shown**,
+  especially for small samples — identical bars can conceal skewed, multimodal, or outlier-driven
+  distributions (Weissgerber et al., 2015).
 - **Never annotate a figure with a statistic that was not read from an output** — no significance
   stars, no p-value, no n, no effect size unless the analysis wrote it to a file.
+- **Never leave error bars undefined** — state SD, SE, or CI explicitly in the caption (Cumming et
+  al., 2007).
+- **Never use rainbow/`jet` or non-colorblind-safe colormaps** for continuous scientific data
+  (Crameri et al., 2020).
 - **Do not interpret.** The figure caption describes what is plotted and where it came from; whether
   it supports a conclusion is the researcher's call.
 - Do not silently drop points, clip outliers, transform an axis, or exclude a group. If any of those
   is wanted, it is a choice to be stated in the caption and the commit message.
 - Run the save yourself; never append to `project.yaml` `log`.
+
+## Sources
+- Rougier, Droettboom & Bourne (2014), *PLOS Comput Biol* 10(9):e1003833 (`doi:10.1371/journal.pcbi.1003833`) — audience, message, medium, standalone captions, avoiding misleading axes and software defaults.
+- Weissgerber et al. (2015), *PLOS Biol* 13(4):e1002128 (`doi:10.1371/journal.pbio.1002128`) — showing individual observations and distributions rather than summary-only bar charts.
+- Cumming, Fidler & Vaux (2007), *J Cell Biol* 177(1):7–11 (`doi:10.1083/jcb.200611141`) — explicit error-bar definitions (SD vs. SE vs. 95% CI).
+- Crameri, Shephard & Heron (2020), *Nat Commun* 11:5444 (`doi:10.1038/s41467-020-19160-7`) — perceptually uniform, colorblind-safe, grayscale-safe scientific colormaps.
+- Carandini (2022), *eNeuro* 9(6):ENEURO.0497-22.2022 (`doi:10.1523/ENEURO.0497-22.2022`) & Schwabe et al. (2016), *Eur J Neurosci* 43(10):1279–1283 (`doi:10.1111/ejn.13215`) — minimal ink, exemplar→population panels, figures as storyboard, final print sizing.
+- Sandve et al. (2013), *PLOS Comput Biol* 9(10):e1003285 (`doi:10.1371/journal.pcbi.1003285`) — script-generated, input-tracked figures.

@@ -54,11 +54,22 @@ analyzed, register that spec with an external registry, and record it as an outs
    comparison is completed as specified.
 
 ## Constraints
-- Freeze precedes execution — never "preregister" a comparison whose outcome has already been seen;
-  if it has, record it honestly as exploratory (`propose-comparison`), not confirmatory.
-- The frozen spec is immutable after registration — a change means a new comparison + a new
-  registration, recorded as such.
+- **Freeze precedes execution** — never "preregister" a comparison whose outcome has already been
+  seen; presenting post-hoc findings as confirmatory is HARKing (Kerr, 1998) and breaks the
+  hypothesis-testing vs. hypothesis-generating separation preregistration exists to protect (Nosek
+  et al., 2018). If outcomes were already seen, record the comparison honestly as exploratory
+  (`propose-comparison`).
+- **The frozen spec is immutable after registration** — preregistration is a plan, not a prison
+  (Nosek et al., 2018): when a deviation is necessary, do not edit the frozen file silently; record
+  the deviation transparently (what changed, when, why, and its impact on interpretation; Willroth
+  & Atherton, 2024) as a new comparison/decision record.
 - Never fabricate a registration id/URL — record only what the registry actually assigned.
 - Add the obligation per the ledger conventions, and keep the ledger schema-valid. Record activity
   in the commit's `DSH-*` lines; never append to `project.yaml` `log`. Save with `datalad save`
   yourself.
+
+## Sources
+- Nosek et al. (2018), *PNAS* 115(11):2600–2606 (`doi:10.1073/pnas.1708274114`) — separating confirmatory (hypothesis-testing) from exploratory (hypothesis-generating) work.
+- Kerr (1998), *Pers Soc Psychol Rev* 2(3):196–217 (`doi:10.1207/s15327957pspr0203_4`) — HARKing (Hypothesizing After the Results are Known).
+- Willroth & Atherton (2024), *Adv Methods Pract Psychol Sci* 7(1):25152459231213802 (`doi:10.1177/25152459231213802`) — structured, transparent reporting of preregistration deviations.
+- Macdonald et al. (2026), *STAMPED principles for reproducible research objects* (§3.12.1) — specification-centric research objects.

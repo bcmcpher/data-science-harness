@@ -31,10 +31,13 @@ that is what decides whether this skill can produce a checklist at all.
 - Do NOT use to write the manuscript (`draft-manuscript`) or to release/cite it (`dataset-release`).
 
 ## Steps
-1. **Pick the guideline** — from the study design (see the reference): RCT → **CONSORT 2025**;
-   observational → **STROBE**; systematic review/meta-analysis → **PRISMA 2020**; animal research →
-   **ARRIVE 2.0**; neuroimaging methods reporting → **COBIDAS**, *in addition to* the design
-   guideline rather than instead of it. Confirm with the author if ambiguous.
+1. **Pick the guideline** — from the study design (see the reference; Kazdin, 2013 notes these also
+   function as pre-writing checklists, not merely submission paperwork): RCT → **CONSORT 2025**
+   (Hopewell et al., 2025); observational → **STROBE** (von Elm et al., 2007); systematic review /
+   meta-analysis → **PRISMA 2020** (Page et al., 2021); animal research → **ARRIVE 2.0** (Percie du
+   Sert et al., 2020); neuroimaging methods reporting → **COBIDAS** (Nichols et al., 2017), *in
+   addition to* the design guideline rather than instead of it. Confirm with the author if
+   ambiguous.
 2. **Open the bundled file, and stop if there is none.**
    ```bash
    ls plugins/disseminate/references/equator/ plugins/disseminate/references/cobidas/
@@ -76,3 +79,12 @@ that is what decides whether this skill can produce a checklist at all.
   reviewer's judgement.
 - Record the checklist under the product's `outputs[]`; keep the ledger schema-valid. Run the save
   yourself.
+
+## Sources
+- Hopewell et al. (2025), *PLOS Medicine* 22(4):e1004587 (`doi:10.1371/journal.pmed.1004587`) — CONSORT 2025.
+- von Elm et al. (2007), *PLOS Medicine* 4(10):e296 (`doi:10.1371/journal.pmed.0040296`) — STROBE.
+- Page et al. (2021), *BMJ* 372:n71 (`doi:10.1136/bmj.n71`) — PRISMA 2020.
+- Percie du Sert et al. (2020), *PLOS Biology* 18(7):e3000410 (`doi:10.1371/journal.pbio.3000410`) — ARRIVE 2.0.
+- Nichols et al. (2017), *Nature Neuroscience* 20(3):299–303 (`doi:10.1038/nn.4500`) — COBIDAS MRI reporting best practices.
+- Kazdin (2013), in Prinstein (ed.) *The Portable Mentor*, pp. 145–161 — reporting standards as pre-writing completeness tools.
+- Bundled verbatim checklists: `plugins/disseminate/references/equator/` and `plugins/disseminate/references/cobidas/`.

@@ -52,3 +52,7 @@ object of STAMPED §3.12.1.
   the work (branch, provenance, record), not the scientific question itself. Writing the analysis
   script is the user's job; `run-comparison` wraps whatever they wrote.
 - Run the branch operation and the save yourself; DataLad and git are native, not a doer.
+
+## Sources
+- Nosek et al. (2018), *PNAS* 115(11):2600–2606 (`doi:10.1073/pnas.1708274114`) — separating exploratory (hypothesis-generating) from confirmatory (hypothesis-testing) comparisons.
+- Macdonald et al. (2026), *STAMPED principles for reproducible research objects* (§3.12.1) — specification-centric research objects (durable spec, ephemeral runs).

@@ -52,7 +52,9 @@ than remembered.
    datalad save -m "$(printf 'submission-track: <product> -> <venue> <status>\n\nDSH-Op: submission-track\nDSH-Stage: disseminate\nDSH-Product: <product>')"
    ```
 6. **Report** the full history, the current state, and what the next step would be — a preprint, a
-   revision, a new venue, or a release.
+   revision (responding to every reviewer comment in a numbered point-by-point rebuttal letter with
+   page/line pointers; Schwabe et al., 2016), a new venue (matching scope and reference-list
+   overlap; Kazdin, 2013), or a release.
 
 ## Constraints
 
@@ -70,6 +72,12 @@ than remembered.
   `decision` says reject. This field's value is that it is quotable.
 - **Never invent a venue name, a manuscript id, or a submission date.** A remembered date is a guess
   in a field that reads as a fact.
-- **Never record reviewer identities**, and do not paste reviewer text that names people. The ledger
-  is committed to a dataset that may be published.
+- **Never record reviewer identities**, and do not paste reviewer text that names people (Drotar, Wu
+  & Rohan, 2013, peer-review confidentiality). The ledger is committed to a dataset that may be
+  published.
 - Keep the ledger schema-valid; run the save yourself.
+
+## Sources
+- Schwabe, López-Bendito & Ribeiro (2016), *Eur J Neurosci* 43(10):1279–1283 (`doi:10.1111/ejn.13215`) — specific cover letters and point-by-point revision/rebuttal workflow.
+- Kazdin (2013), in Prinstein (ed.) *The Portable Mentor*, pp. 145–161 — journal selection heuristics (scope, audience, reference-list overlap).
+- Drotar, Wu & Rohan (2013), in Prinstein (ed.) *The Portable Mentor*, pp. 163–172 — peer-review confidentiality and ethics (also distilled in `docs/writing/reviewing-manuscripts.md`).
