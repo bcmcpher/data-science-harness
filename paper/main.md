@@ -24,12 +24,14 @@ project ledger carries products, obligations, and credit alongside the data. The
 living compendium: a provenanced dataset, a re-executable article, an agent-callable method bundle,
 and a self-hostable deployment, cross-linked by persistent identifier.
 
-**Status.** Both planes are built: 21 plugins, 59 skills, and 7 capability doers each paired with a
-command-level toolbox, with DataLad used natively, specified by 22 OpenSpec records and held to a structural lint. What is not
-built is evidence. Most capability paths are gated, the gates are tested, and the tools behind them
-have not been run here; two capabilities have no test of any kind. The evaluation protocol in this
-paper is specified and **unrun**, and no number reported anywhere in this work comes from a
-measurement of the harness's effect.
+**Status.** Both planes are built: 23 plugins, 64 skills, and 8 capability doers each paired with a
+command-level toolbox, with DataLad used natively, specified by 23 OpenSpec records and held to a
+structural lint. Locked per-tool test environments exercise the prescribed command lines against
+real tools (DataLad, containers/Neurodocker/ReproNim, Nipoppy, HeuDiConv, con-duct, PyNIDM,
+Neurobagel, ReproSchema, MyST, pyinfra dry-run, and Zenodo sandbox), while production archive
+deposits and agent-level evaluation have not been run. The evaluation protocol in this paper is
+specified and **unrun**, and no number reported anywhere in this work comes from a measurement of
+the harness's effect.
 
 **Contribution.** An architecture in which governance is a by-product of ordinary work rather than a
 compliance step applied afterwards, together with an evaluation protocol — specified before any
@@ -48,9 +50,9 @@ Two things this abstract must NOT do:
   - describe Brain Researcher as complementary without saying where the interface is
 
 The Status move must be regenerated from disk, never edited from memory. As of this draft:
-21 plugins, 59 registered skills (37 planner / 22 toolbox), 7 doers paired 1:1 with 7 `*-cli`
-toolboxes plus `datalad-cli` (no doer; native), 8 agents, 22 specs. `nipoppy` and `process` are the two capabilities with no test of
-any kind; check `tests/e2e-smoke.sh` before repeating that claim.
+23 plugins, 64 registered skills (37 planner / 27 toolbox), 8 doers paired 1:1 with 8 `*-cli`
+toolboxes plus `datalad-cli` (no doer; native), 9 agents, 23 specs. Check `tests/e2e-smoke.sh` and
+`tests/envs/` before repeating any claim about which tools have been run live.
 
 Structure to follow (Schwabe 2016 funnel; see docs/writing/article-anatomy.md):
 problem → why existing approaches fall short → what we built → what we found → what it means.

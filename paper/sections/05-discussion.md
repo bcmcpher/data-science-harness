@@ -29,26 +29,26 @@ ORDER MATTERS. First limitation first.
    the harness's effect on work quality is a design argument, not a measurement. This is the
    limitation a reader should take away, and it goes first.
 
-2. BUILT IS NOT EXERCISED. This replaces the old "uneven capability plane" limitation. Both planes
-   are now structurally complete — 7 doers, each paired 1:1 with a toolbox, and DataLad's toolbox
-   used natively by the main thread — and that sharpens the limitation rather than softening it, because shape is no longer
-   what is missing. Be specific, from `tests/e2e-smoke.sh` and `.github/workflows/ci.yml`:
+2. TOOL-TESTED IS NOT AGENT-EVALUATED. Both planes are structurally complete — 8 doers, each paired
+   1:1 with a toolbox, and DataLad's toolbox used natively by the main thread — and locked per-tool
+   test environments (`bin/test-envs`) now exercise real DataLad, containers (including Neurodocker
+   and ReproNim/containers), Nipoppy (`init`/`track-curation`/`status`/`process --simulate`),
+   HeuDiConv + dcm2niix, con-duct, PyNIDM, Neurobagel, ReproSchema, MyST, pyinfra `--dry`, and
+   Zenodo sandbox deposits. Be specific about what remains unexercised from `tests/e2e-smoke.sh` and
+   `.github/workflows/ci.yml`:
 
-     - `nipoppy` and `process` have **no test of any kind** — no gate test, no real-tool test.
-       `process` is the plugin that runs fMRIPrep.
-     - ~19 gate assertions take the form `[ $RC -eq 0 ] || [ $RC -eq 1 ]`. They pass whether or not
-       the tool is installed. What they establish is that the gate script does not crash.
+     - Production Zenodo, OSF and DataCite deposits, Jupyter Book, `repo2data`, MCP bundle
+       execution, SNOMED lookup, and `liab` apply remain unexercised live.
+     - `tests/e2e-smoke.sh` runs the shell commands that skills prescribe, not an LLM agent driving
+       the skills and doers.
      - The e2e job is `if: github.event_name == 'workflow_dispatch'` — it never runs on push or PR.
        CI checks structure and specs, and says so in its own header.
-     - `containers` is the one capability whose full real-tool path was run end to end here, and it
-       is also the one CI cannot run, because apptainer is deliberately not installed there.
+     - Apptainer is deliberately not installed in CI, so container-execution paths run only locally.
 
-   State what a green suite does and does not mean. It means the gates answer and refuse correctly
-   and the structure is consistent. It does not mean the tools behind the gates work, and it says
-   nothing about whether the harness improves anyone's research record.
-
-   Do not point a reader at `openspec/changes/` for the remaining work. It is empty, and an empty
-   changes/ now means the structure is finished rather than that nothing is left.
+   State what a green suite does and does not mean. It means the structural contract holds and the
+   prescribed CLI invocations work against pinned tool versions. It says nothing about whether an
+   agent selects and follows the skills reliably or whether the harness improves anyone's research
+   record.
 
 3. The lint checks structure, not meaning. It catches a stale count, a dead change-link, a
    delegation naming a plugin that provides no agent. It cannot catch a sentence that is simply

@@ -97,7 +97,7 @@ the harness is how one person serves a cohort without becoming the bottleneck.
 |---|---|---|
 | [`docs/stamped.md`](../stamped.md) distils STAMPED into RFC 2119 requirements (S.1 … D.3) that are **mechanically enforced** — the lint validates every skill's `stamped:` letters against the closed set, and now validates the marketplace description's prose too | repo | **built** |
 | The **two-plane split** is a nameable, transferable adoption pattern: research vocabulary above, tool mechanics below, joined by a contract that fails a check rather than decaying into convention | repo | **built** |
-| [`openspec/specs/`](../../openspec/specs) is 21 validated specs — a shared, machine-checkable statement of what an assistant configuration must do, and a worked example of OpenSpec itself as an adoption framework | repo | **built** |
+| [`openspec/specs/`](../../openspec/specs) is 23 validated specs — a shared, machine-checkable statement of what an assistant configuration must do, and a worked example of OpenSpec itself as an adoption framework | repo | **built** |
 | [`docs/end-to-end-workflow.md`](../end-to-end-workflow.md) "When each decision must be finalized" — 16 rows of decision → stage → ledger location → why it locks there. An adoption-decision framework in its own right | repo | **built** |
 | Transfer of these frameworks to other groups is demonstrated through training, not measured | training | **gap** |
 
@@ -141,21 +141,15 @@ these in order and instructs *"Do not soften this."*
 1. **Nothing has been evaluated.** The protocol is specified and unrun. Every claim about the
    harness's effect on work quality is a design argument, not a measurement. This is the limitation a
    reader should take away, and it goes first.
-2. **Built is not exercised.** Both planes are now complete — 37 planner skills over 21 plugins and
-   59 skills, specified by 22 specs — and that sharpens rather than softens the limitation. Every
-   capability now has a toolbox, `containers` included — it was the last, and closing it also
-   reframed that capability around the Dockerfile → OCI → `.sif` path people actually use. `datalad` has one toolbox skill with 19 verb references; `annotate`, `nipoppy` and
-   `compendium` 4 each; `archive` 3; `liab` 2; `bids` 1.
-
-   The real caveat is that having a toolbox is not having run it. Two paths have been exercised
-   against their real tools: `tests/e2e-smoke.sh` builds a scaffolded MyST project, and it produces
-   a `pyinfra --dry` plan and asserts the host was unchanged. Everything else stops at its gate —
-   the archive deposit paths, the annotate backends, the BIDS validators, Jupyter Book, `repo2data`
-   and MCP bundle emission have not been run live, because those tools are not installed here. Most
-   of the annotate toolbox validates terms rather than finding them, and the `liab` **apply** path
-   is exercised by hand rather than by the suite. What the 105-assertion suite establishes is that
-   each gate answers and refuses correctly, which is a real property and a smaller one than it
-   looks.
+2. **Tool-tested is not agent-evaluated.** Both planes are complete — 37 planner skills over 23
+   plugins and 64 skills, specified by 23 specs. Every capability has a toolbox (`datalad` 19 verb
+   references, `containers` 5, `annotate`/`nipoppy`/`compendium` 4 each, `archive`/`heudiconv` 3
+   each, `liab` 2, `bids` 1), and locked per-tool test environments (`bin/test-envs`) now exercise
+   real DataLad, containers (including Neurodocker and ReproNim/containers), Nipoppy, HeuDiConv +
+   dcm2niix, con-duct, PyNIDM, Neurobagel, ReproSchema, MyST, pyinfra `--dry`, and Zenodo sandbox
+   deposits. Production Zenodo, OSF and DataCite, Jupyter Book, `repo2data`, MCP bundle execution,
+   SNOMED lookup, and `liab` apply remain unexercised live — and critically, `tests/e2e-smoke.sh`
+   runs the commands skills prescribe rather than an agent driving them.
 3. **Single-project experience.** The design comes from one context; generality is asserted, not
    demonstrated.
 4. **Governance scope is project-level.** Botes (2026) asks for agent-level access control and

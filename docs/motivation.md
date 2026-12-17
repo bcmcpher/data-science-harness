@@ -1,14 +1,18 @@
 # Why this exists
 
-> **Status: both planes are built, almost nothing has been run against its real tool, and nothing
-> has been measured.** Twenty-two plugins and 77 skills are on disk, structurally checked, and
-> specified by 22 specs, with no open changes. Beneath them, `datalad` has a 19-skill
-> toolbox, `annotate`, `nipoppy` and `compendium` 4 each, `archive` 3, `liab` 2, `bids` 1 — while
-> and `containers` 3, one per job — so every capability now has a toolbox beneath it. The wider gap is execution: deposits, document builds, data fetches and
-> bundle emission are each gated, each gate is tested, and what sits behind them has not run. The evaluation protocol in
-> [`evaluation.md`](evaluation.md) is specified and **no probe has been run**; no number anywhere in
-> this repository comes from a measurement. When that changes, this banner is the first thing to
-> update.
+> **Status: both planes are built, most capability tools are exercised via locked test environments,
+> and agent-level evaluation has not been run.** Twenty-three plugins, 64 skills, and 9 agents are on
+> disk, structurally checked, and specified by 23 specs. Beneath them, `datalad` has a 19-verb
+> toolbox used natively by the main thread, `containers` has 5 skills, `annotate`, `nipoppy` and
+> `compendium` 4 each, `archive` and `heudiconv` 3 each, `liab` 2, and `bids` 1 — so every
+> capability has a toolbox beneath it. Locked per-tool test environments (`bin/test-envs`) now
+> exercise real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers),
+> `nipoppy`, `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`,
+> `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). Production Zenodo, OSF,
+> DataCite, Jupyter Book, `repo2data`, MCP bundle execution and `liab` apply remain unexercised
+> live, and the evaluation protocol in [`evaluation.md`](evaluation.md) is specified and **no probe
+> has been run**; no number anywhere in this repository comes from a measurement. When that changes,
+> this banner is the first thing to update.
 
 This is the canonical statement of what the harness is for. [`README.md`](../README.md) describes how
 it is built and how to use it; [`paper/`](../paper) argues the case for an outside reader. Where any
@@ -232,14 +236,14 @@ science" with that in mind.
 | | State |
 |---|---|
 | Workflow plane | **Built.** Six plugins — `project`, `govern`, `curate`, `analyze`, `process`, `disseminate` — and the 37 planner skills beneath them, structurally checked. One, `analyze/literature-search`, is deliberately unbuilt. |
-| Capability plane | **Built, unexercised.** `datalad` has a toolbox of one skill with 19 verb references, used natively by the main thread; `nipoppy` four, one per command class; `annotate` one per backend (Neurobagel, NIDM, ReproSchema, SNOMED), most of which validate terms rather than find them; `archive` one per backend (OSF, Zenodo, DataCite); `compendium` four — MyST, Jupyter Book, repo2data and MCP bundle scaffolding; `bids` one, wrapping whichever validator distribution is installed; `liab` two — pyinfra, whose plan path the test exercises when pyinfra is installed and whose apply path is exercised only by hand because testing it needs a disposable host, and forgejo, exercised only as far as its credential gate. `containers` three, split by job — authoring a Dockerfile from a pinned manifest, building it with Podman or Docker, converting it to the `.sif` a cluster runs. The larger caveat is not shape but execution: apart from the Zenodo deposit path, which has run against the Zenodo sandbox (deposit, publish, relate, new version; production Zenodo, OSF and DataCite have not), no deposit, no repo2data fetch and no bundle emission has been run live here, and no document has been built *through the compendium doer*, because those tools are not installed. (mystmd itself is a locked devDependency and `tests/check-paper.sh` runs a real `myst build --strict` over `paper/` in CI — that establishes the tool works, not that the plugin's path through it does.) What the tests establish for those is that each gate answers correctly and refuses correctly, not that the tool behind it works. **`containers` is the exception**: Docker, Podman and Apptainer are all present on the development machine, and the full path — build, the `docker-daemon://` failure, the `docker-archive://` workaround, `inspect`, `exec`, and tag-to-digest resolution — has been run end to end. The comparison worth drawing is with `datalad`, which is a hard precondition of the e2e suite rather than a gated branch of it and is exercised against the real tool on every run — so `containers` is the exception among the *gated* capabilities, not the only real-tool path in the repository. Note also that the containers path is the one CI cannot run: apptainer is deliberately not installed there. |
+| Capability plane | **Built, mostly tool-tested, unmeasured at agent level.** `datalad` has a toolbox of one skill with 19 verb references (plus optional `con-duct` run telemetry), used natively by the main thread; `containers` five (Dockerfile authoring, Neurodocker recipe generation, ReproNim/containers catalog lookup, OCI build, Apptainer `.sif` conversion); `nipoppy` four; `annotate` four (Neurobagel, NIDM, ReproSchema, SNOMED); `compendium` four (MyST, Jupyter Book, repo2data, MCP bundle scaffold); `archive` three (OSF, Zenodo, DataCite); `heudiconv` three (inspect, heuristic, convert); `liab` two (pyinfra, Forgejo); `bids` one. Locked per-tool test environments (`bin/test-envs`) now run real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers), `nipoppy` (`init`, `track-curation`, `status`, `process --simulate`), `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). Production Zenodo, OSF, DataCite, Jupyter Book, `repo2data`, MCP bundle execution, SNOMED lookup and `liab` apply remain unexercised live — and `tests/e2e-smoke.sh` runs the commands skills prescribe rather than an agent driving the skills. Note also that the `containers` Apptainer path cannot run in CI, because apptainer is deliberately not installed there. |
 | Ledger | **Built.** Schema-validated state, with a worked example. Activity is read from commit `DSH-*` lines by `dsh-log`. |
 | Living compendium | **Designed, partly built.** The four artifacts are specified; the coupling is not complete. |
 | Portability | **Designed for six harnesses, exercised on two.** The installer supports Claude Code and OpenCode. |
 | Evaluation | **Specified, unrun.** Four probes, fixtures in `bench/`, CI-validated, no results. The runner is not built here: [`wikiskill`](https://github.com/bcmcpher/wikiskill) reads these fixtures in place, and nothing has been executed through it either. |
 
 Unbuilt work is tracked in [`openspec/changes/`](../openspec/changes), where each
-item has a proposal and a task list; what is built is specified in the 22 specs in
+item has a proposal and a task list; what is built is specified in the 23 specs in
 [`openspec/specs/`](../openspec/specs). Nothing in this
 document claims a fourth status. A capability is built, specified, or named here as a gap.
 
