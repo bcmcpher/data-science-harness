@@ -17,8 +17,8 @@ from provenance — Methods from the recorded `datalad run`/`container-run` comm
 Data-availability statement from the ledger's products/DOIs, and a provenance appendix from the
 DataLad history. The scientific narrative (Intro, interpretation, Discussion) is the author's; the
 harness fills only what it can derive faithfully, and structures the author prompts around
-evidence-based scientific writing practices (`docs/writing/article-anatomy.md`,
-`docs/writing/prose-craft.md`, and `docs/writing/reviews-and-meta-analyses.md` for reviews or
+evidence-based scientific writing practices (`plugins/disseminate/references/writing/article-anatomy.md`,
+`plugins/disseminate/references/writing/prose-craft.md`, and `plugins/disseminate/references/writing/reviews-and-meta-analyses.md` for reviews or
 meta-analyses). History/ledger reads and the save run directly, in the main thread.
 
 ## When to use
@@ -29,8 +29,8 @@ meta-analyses). History/ledger reads and the save run directly, in the main thre
 ## Steps
 1. **Identify the product and article type** — the `paper`-kind product `id`, the comparisons it
    groups, and whether this is a primary research article (default), narrative review, or
-   systematic review / meta-analysis. Load `docs/writing/article-anatomy.md` and
-   `docs/writing/prose-craft.md` (plus `docs/writing/reviews-and-meta-analyses.md` if a review or
+   systematic review / meta-analysis. Load `plugins/disseminate/references/writing/article-anatomy.md` and
+   `plugins/disseminate/references/writing/prose-craft.md` (plus `plugins/disseminate/references/writing/reviews-and-meta-analyses.md` if a review or
    meta-analysis). Recommend drafting **inside-out** rather than top-to-bottom: figures/storyboard
    first → Methods → Results → Introduction → Discussion → Abstract & Title last (Schwabe et al.,
    2016).
@@ -93,4 +93,4 @@ meta-analyses). History/ledger reads and the save run directly, in the main thre
 - Kallestinova (2011), *Yale J Biol Med* 84(3):181–190 (PMC3178846) — CARS three-move Intro, three-move Discussion, paragraph voice consistency, macro→micro revision.
 - Kazdin (2013), in Prinstein (ed.) *The Portable Mentor*, pp. 145–161 — description/explanation/contextualization tasks, substantive titles/abstracts, reporting standards as pre-writing checklists.
 - Nichols et al. (2017), *Nat Neurosci* 20(3):299–303 (`doi:10.1038/nn.4500`, COBIDAS) & Sandve et al. (2013), *PLOS Comput Biol* 9(10):e1003285 (`doi:10.1371/journal.pcbi.1003285`) — provenance-backed Methods and reproducibility reporting.
-- Local guides: `docs/writing/article-anatomy.md`, `docs/writing/prose-craft.md`, `docs/writing/reviews-and-meta-analyses.md`.
+- Bundled guides: `plugins/disseminate/references/writing/article-anatomy.md`, `plugins/disseminate/references/writing/prose-craft.md`, `plugins/disseminate/references/writing/reviews-and-meta-analyses.md`.

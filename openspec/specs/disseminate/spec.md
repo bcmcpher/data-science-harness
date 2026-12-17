@@ -11,9 +11,7 @@ its inputs rather than its procedure: its items are copied from checklist text b
 `plugins/disseminate/references/`, each file naming the openly licensed publication it derives from,
 because a checklist assembled from recall looks complete and omits exactly the items the guideline
 was written for.
-
 ## Requirements
-
 ### Requirement: Publishing verifies distributability rather than assuming it
 
 `disseminate/publish` MUST ensure a clean, committed tree, guard against publishing secrets, push
@@ -90,7 +88,10 @@ an archive record MUST be delegated to the archive doer rather than described in
 
 `disseminate/draft-manuscript` MUST scaffold an IMRaD structure for a product and fill the Methods,
 data-availability, and provenance sections from the DataLad history and the ledger. It MUST NOT
-invent results, statistics, or citations; missing evidence MUST be flagged instead.
+invent results, statistics, or citations; missing evidence MUST be flagged instead. Its structural
+and prose-craft prompts MUST reference the manuscript-craft guides bundled under
+`plugins/disseminate/references/writing/`, so installed copies resolve them without needing the
+source repository.
 
 #### Scenario: Methods are generated
 
@@ -102,6 +103,12 @@ invent results, statistics, or citations; missing evidence MUST be flagged inste
 
 - **WHEN** a section would require a number that provenance does not supply
 - **THEN** the gap is flagged in the draft rather than filled with a plausible value
+
+#### Scenario: Skill is installed into another project
+
+- **WHEN** `bin/install.sh` installs `disseminate` into a target project
+- **THEN** the writing guides are copied into the installed plugin bundle and the installed
+  `draft-manuscript` skill points at that installed path rather than `docs/writing/`
 
 ### Requirement: Reporting compliance is recorded item by item
 
@@ -238,3 +245,4 @@ given, and MUST NOT record an outcome that has not happened.
 
 - **WHEN** a product is under review
 - **THEN** its `status` is `in-progress`, and only an actual release makes it `released`
+

@@ -1,9 +1,10 @@
 # Academic manuscript writing — consolidated guidance
 
 Reference material for drafting and reviewing academic manuscripts, distilled from a set of
-writing guides and methodological papers (listed below). It is organized so it can be baked
-into skill prompts and loaded by a dedicated **manuscript** writing/review sub-agent (see
-[`SPEC.md`](SPEC.md)). The emphasis is on the three article types this project cares about:
+writing guides and methodological papers (listed below). The shipped plugin bundle copy read by
+installed `disseminate` skills lives at
+[`plugins/disseminate/references/writing/`](../../plugins/disseminate/references/writing/index.md).
+The emphasis is on the three article types this project cares about:
 **primary research articles, narrative/literature reviews, and (neuroimaging) meta-analyses.**
 
 ## What's here

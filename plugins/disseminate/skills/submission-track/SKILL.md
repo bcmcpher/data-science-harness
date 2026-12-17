@@ -80,4 +80,4 @@ than remembered.
 ## Sources
 - Schwabe, López-Bendito & Ribeiro (2016), *Eur J Neurosci* 43(10):1279–1283 (`doi:10.1111/ejn.13215`) — specific cover letters and point-by-point revision/rebuttal workflow.
 - Kazdin (2013), in Prinstein (ed.) *The Portable Mentor*, pp. 145–161 — journal selection heuristics (scope, audience, reference-list overlap).
-- Drotar, Wu & Rohan (2013), in Prinstein (ed.) *The Portable Mentor*, pp. 163–172 — peer-review confidentiality and ethics (also distilled in `docs/writing/reviewing-manuscripts.md`).
+- Drotar, Wu & Rohan (2013), in Prinstein (ed.) *The Portable Mentor*, pp. 163–172 — peer-review confidentiality and ethics (also distilled in `plugins/disseminate/references/writing/reviewing-manuscripts.md`).
