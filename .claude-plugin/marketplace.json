@@ -86,7 +86,7 @@
     {
       "name": "nipoppy-cli",
       "source": "./plugins/nipoppy-cli",
-      "description": "Nipoppy skill toolbox, split by command class rather than by verb: nipoppy-query reads state, nipoppy-track refreshes the derived status files, nipoppy-compute constructs the commands that produce data and refuses to execute them, and nipoppy-setup scaffolds a dataset and its pipeline configurations. The split is the safety property — nipoppy records nothing about how derivatives came to be, so a computation executed bare produces a tree nothing can re-derive. Advances STAMPED Tracking and Actionability."
+      "description": "Nipoppy skill toolbox (0.4.8): a single context-driven router skill (nipoppy-cli) that checks the installed CLI and study state, routes by topic to study-setup, curation, pipelines, and hpc references, and enforces the four command classes — dataset-mutating commands (reorg, bidsify, process, extract) are constructed, simulated, and returned for the planner's datalad run rather than executed bare. Advances STAMPED Tracking and Actionability."
     },
     {
       "name": "archive-cli",

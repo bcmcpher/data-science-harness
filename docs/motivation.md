@@ -1,10 +1,10 @@
 # Why this exists
 
 > **Status: both planes are built, most capability tools are exercised via locked test environments,
-> and agent-level evaluation has not been run.** Twenty-three plugins, 64 skills, and 9 agents are on
-> disk, structurally checked, and specified by 23 specs. Beneath them, `datalad` has a 19-verb
-> toolbox used natively by the main thread, `containers` has 5 skills, `annotate`, `nipoppy` and
-> `compendium` 4 each, `archive` and `heudiconv` 3 each, `liab` 2, and `bids` 1 — so every
+> and agent-level evaluation has not been run.** Twenty-three plugins, 61 skills, and 9 agents are on
+> disk, structurally checked, and specified by 23 specs. Beneath them, `datalad` (19 verb references)
+> and `nipoppy` (4 topic references) each use 1 router skill, `containers` has 5 skills, `annotate`
+> and `compendium` 4 each, `archive` and `heudiconv` 3 each, `liab` 2, and `bids` 1 — so every
 > capability has a toolbox beneath it. Locked per-tool test environments (`bin/test-envs`) now
 > exercise real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers),
 > `nipoppy`, `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`,
@@ -236,7 +236,7 @@ science" with that in mind.
 | | State |
 |---|---|
 | Workflow plane | **Built.** Six plugins — `project`, `govern`, `curate`, `analyze`, `process`, `disseminate` — and the 37 planner skills beneath them, structurally checked. One, `analyze/literature-search`, is deliberately unbuilt. |
-| Capability plane | **Built, mostly tool-tested, unmeasured at agent level.** `datalad` has a toolbox of one skill with 19 verb references (plus optional `con-duct` run telemetry), used natively by the main thread; `containers` five (Dockerfile authoring, Neurodocker recipe generation, ReproNim/containers catalog lookup, OCI build, Apptainer `.sif` conversion); `nipoppy` four; `annotate` four (Neurobagel, NIDM, ReproSchema, SNOMED); `compendium` four (MyST, Jupyter Book, repo2data, MCP bundle scaffold); `archive` three (OSF, Zenodo, DataCite); `heudiconv` three (inspect, heuristic, convert); `liab` two (pyinfra, Forgejo); `bids` one. Locked per-tool test environments (`bin/test-envs`) now run real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers), `nipoppy` (`init`, `track-curation`, `status`, `process --simulate`), `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). Production Zenodo, OSF, DataCite, Jupyter Book, `repo2data`, MCP bundle execution, SNOMED lookup and `liab` apply remain unexercised live — and `tests/e2e-smoke.sh` runs the commands skills prescribe rather than an agent driving the skills. Note also that the `containers` Apptainer path cannot run in CI, because apptainer is deliberately not installed there. |
+| Capability plane | **Built, mostly tool-tested, unmeasured at agent level.** `datalad` has 1 router skill with 19 verb references (plus optional `con-duct` run telemetry), used natively by the main thread; `nipoppy` 1 router skill (0.4.8) with 4 topic references; `containers` five (Dockerfile authoring, Neurodocker recipe generation, ReproNim/containers catalog lookup, OCI build, Apptainer `.sif` conversion); `annotate` four (Neurobagel, NIDM, ReproSchema, SNOMED); `compendium` four (MyST, Jupyter Book, repo2data, MCP bundle scaffold); `archive` three (OSF, Zenodo, DataCite); `heudiconv` three (inspect, heuristic, convert); `liab` two (pyinfra, Forgejo); `bids` one. Locked per-tool test environments (`bin/test-envs`) now run real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers), `nipoppy` (`init`, `track-curation`, `status`, `process --simulate`), `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). Production Zenodo, OSF, DataCite, Jupyter Book, `repo2data`, MCP bundle execution, SNOMED lookup and `liab` apply remain unexercised live — and `tests/e2e-smoke.sh` runs the commands skills prescribe rather than an agent driving the skills. Note also that the `containers` Apptainer path cannot run in CI, because apptainer is deliberately not installed there. |
 | Ledger | **Built.** Schema-validated state, with a worked example. Activity is read from commit `DSH-*` lines by `dsh-log`. |
 | Living compendium | **Designed, partly built.** The four artifacts are specified; the coupling is not complete. |
 | Portability | **Designed for six harnesses, exercised on two.** The installer supports Claude Code and OpenCode. |

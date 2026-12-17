@@ -1167,15 +1167,16 @@ LIVE="$REPO/tests/fixtures/live"
 LT=300
 net_ready() { [ "${DSH_NET:-}" = 1 ] && return 0; skip "$1 needs network — set DSH_NET=1"; return 1; }
 
-# --- nipoppy: init, track-curation, status (nipoppy-cli). A fresh dataset, not the YODA scaffold:
-# nipoppy owns its layout, and how it nests in a superdataset is curate's concern (design D5).
+# --- nipoppy: init, track-curation, status (nipoppy-cli; tested against nipoppy 0.4.8). A fresh
+# study, not the YODA scaffold: nipoppy owns its layout, and how it nests in a superdataset is
+# curate's concern (design D5).
 if tool_env_ready nipoppy; then
   NPDS="$WORKDIR/nipoppy-ds"
   rm -rf "$NPDS" "$WORKDIR/np-bundle"   # a reused workdir (tests/e2e-smoke.sh <dir>) may hold a past run
-  NIRC=$(rc_of tool_env nipoppy timeout $LT nipoppy init --dataset "$NPDS")
+  NIRC=$(rc_of tool_env nipoppy timeout $LT nipoppy init --study "$NPDS")
   assert "nipoppy init exits 0" "[ $NIRC -eq 0 ]"
 fi
-# Every later step needs the dataset init made; without it they would abort the whole run under
+# Every later step needs the study init made; without it they would abort the whole run under
 # set -e rather than fail one assertion.
 if [ -n "${NIRC:-}" ] && [ "$NIRC" -ne 0 ]; then
   skip "nipoppy track-curation, status, process --simulate — init failed"
@@ -1184,13 +1185,13 @@ elif [ -n "${NIRC:-}" ]; then
     assert "nipoppy init wrote $f" "[ -e '$NPDS/$f' ]"
   done
   cp "$LIVE/nipoppy/manifest.tsv" "$NPDS/manifest.tsv"
-  NTRC=$(rc_of tool_env nipoppy timeout $LT nipoppy track-curation --dataset "$NPDS")
+  NTRC=$(rc_of tool_env nipoppy timeout $LT nipoppy track-curation --study "$NPDS")
   assert "nipoppy track-curation exits 0" "[ $NTRC -eq 0 ]"
   assert_grep "curation status lists the fixture participant" '^01[[:space:]]BL[[:space:]]BL[[:space:]]' \
               "$NPDS/sourcedata/imaging/curation_status.tsv"
-  assert "track-curation logged under logs/track_curation/" \
-         "ls '$NPDS'/logs/track_curation/*.log >/dev/null 2>&1"
-  NSRC=$(rc_of tool_env nipoppy timeout $LT nipoppy status --dataset "$NPDS")
+  assert "track-curation logged under logs/nipoppy/track_curation/" \
+         "ls '$NPDS'/logs/nipoppy/track_curation/*.log >/dev/null 2>&1"
+  NSRC=$(rc_of tool_env nipoppy timeout $LT nipoppy status --study "$NPDS")
   assert "nipoppy status exits 0" "[ $NSRC -eq 0 ]"
 
   # --- nipoppy compute: process --simulate on the template bundle `pipeline create` writes.
@@ -1202,19 +1203,21 @@ elif [ -n "${NIRC:-}" ]; then
     tool_env nipoppy timeout $LT nipoppy pipeline create --type processing "$WORKDIR/np-bundle" >/dev/null 2>&1 </dev/null || true
     assert "nipoppy pipeline create wrote a bundle config" '[ -f "$WORKDIR/np-bundle/config.json" ]'
     sed -i 's/"tool name"/"dshtemplate"/' "$WORKDIR/np-bundle/config.json" 2>/dev/null || true
+    # Nipoppy 0.4.8 writes `//` comments at the top of invocation.json5, which Boutiques' JSON loader rejects during --simulate.
+    [ -f "$WORKDIR/np-bundle/invocation.json5" ] && sed -i '/^\/\//d' "$WORKDIR/np-bundle/invocation.json5" 2>/dev/null || true
     NVRC=$(rc_of tool_env nipoppy timeout $LT nipoppy pipeline validate "$WORKDIR/np-bundle")
     assert "nipoppy pipeline validate accepts the template bundle" "[ $NVRC -eq 0 ]"
-    # install exits non-zero when it cannot pull the placeholder image URI, but copies the bundle;
+    # --skip-container installs the bundle without attempting to pull the placeholder image URI;
     # `pipeline list` is the check that it landed.
-    tool_env nipoppy timeout $LT nipoppy pipeline install --dataset "$NPDS" "$WORKDIR/np-bundle" -y >/dev/null 2>&1 || true
-    tool_env nipoppy timeout $LT nipoppy pipeline list --dataset "$NPDS" > "$WORKDIR/np-list.txt" 2>&1 || true
+    tool_env nipoppy timeout $LT nipoppy pipeline install --study "$NPDS" "$WORKDIR/np-bundle" --skip-container >/dev/null 2>&1 || true
+    tool_env nipoppy timeout $LT nipoppy pipeline list --study "$NPDS" > "$WORKDIR/np-list.txt" 2>&1 || true
     assert_grep "the template pipeline is installed" "dshtemplate \(v0\.1\.0\)" "$WORKDIR/np-list.txt"
     mkdir -p "$NPDS/bids/sub-01/ses-BL/anat" "$NPDS/containers"
     python3 "$LIVE/write-nifti.py" "$NPDS/bids/sub-01/ses-BL/anat/sub-01_ses-BL_T1w.nii.gz" || true
-    tool_env nipoppy timeout $LT nipoppy track-curation --dataset "$NPDS" --regenerate >/dev/null 2>&1 || true
+    tool_env nipoppy timeout $LT nipoppy track-curation --study "$NPDS" >/dev/null 2>&1 || true
     : > "$NPDS/containers/dshtemplate_v0.1.0.sif"
     { find "$NPDS/derivatives" -type f 2>/dev/null || true; } | sort > "$WORKDIR/np-deriv-before.txt"
-    tool_env nipoppy timeout $LT nipoppy process --dataset "$NPDS" --pipeline dshtemplate \
+    tool_env nipoppy timeout $LT nipoppy process --study "$NPDS" --pipeline dshtemplate \
       --pipeline-version v0.1.0 --participant-id 01 --session-id BL --simulate \
       > "$WORKDIR/np-simulate.txt" 2>&1 </dev/null && NPRC=0 || NPRC=$?
     assert "nipoppy process --simulate exits 0" "[ $NPRC -eq 0 ]"

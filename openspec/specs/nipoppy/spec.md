@@ -63,32 +63,35 @@ or next-step handoff.
 
 ### Requirement: The nipoppy toolbox is split by command class
 
-`plugins/nipoppy-cli/` MUST provide separate `user-invocable: true` skills for each command class
-the nipoppy doer distinguishes — read-only queries, bookkeeping writes, dataset-mutating
-computations, and setup declarations — each with an `argument-hint` and scoped `allowed-tools`. A
-class's handling rule MUST be stated in its own skill rather than restated per verb.
+`plugins/nipoppy-cli/` MUST provide a single `user-invocable: true` router skill (`nipoppy-cli`)
+with an `argument-hint` and scoped `allowed-tools` that checks the installed CLI and study state,
+routes by topic to references under `skills/nipoppy-cli/references/` (`study-setup.md`,
+`curation.md`, `pipelines.md`, `hpc.md`), and explicitly defines the handling rule for each of the
+four command classes the nipoppy doer distinguishes — read-only queries, bookkeeping writes,
+dataset-mutating computations, and setup declarations — rather than restating them per verb.
 
 #### Scenario: A mutating command is constructed
 
 - **WHEN** the doer is asked for a `process` invocation
-- **THEN** it follows the mutating-class skill, which states that the command is returned for the
-  planner to execute under `datalad run`
+- **THEN** it follows `nipoppy-cli`'s mutating-class rule and `pipelines.md` reference, previews
+  with `--simulate`, and returns the command for the planner to execute under `datalad run`
 
 #### Scenario: A read-only command is run
 
 - **WHEN** `status` is requested
-- **THEN** the doer follows the read-only-class skill and may run it directly
+- **THEN** the doer follows `nipoppy-cli`'s query-class rule and may run it directly
 
 #### Scenario: A command writes derived state without producing data
 
 - **WHEN** `track-curation` or `track-processing` is requested
-- **THEN** the doer follows the bookkeeping skill, which runs it directly and hands the save back as
-  a checkpoint rather than recording a run whose inputs would be the whole dataset
+- **THEN** the doer follows `nipoppy-cli`'s bookkeeping-class rule, runs it directly, and hands the
+  save back as a checkpoint including the status symlink, backing directory, and `logs/nipoppy/`
 
 ### Requirement: The doer's classification rule points at the toolbox
 
-The nipoppy doer MUST name, for each command class, the toolbox skill that governs it, so the
-classification is documented in one place rather than restated in the doer.
+The nipoppy doer MUST point each command class at the `nipoppy-cli` router skill and its topic
+references, so the classification and CLI syntax stay documented in one place rather than restated
+per verb in the doer.
 
 #### Scenario: A new nipoppy command appears
 

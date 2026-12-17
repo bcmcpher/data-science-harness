@@ -32,8 +32,9 @@ Every annexed file has two independent things that can exist or not exist:
 - **Content can be restored later** with `datalad get <path>` IF a remote copy exists
 - Fails by default if no other copy of the content exists (safety check)
 - Use `--reckless availability` to override the safety check (risks data loss if truly no
-  other copy). The older `--nocheck` spelling is deprecated in favour of it, and `--if-dirty`
-  is deprecated and ignored entirely.
+  other copy). `--nocheck` is the deprecated spelling — `datalad drop --help` reports
+  `DEPRECATED: use '--reckless availability'`. A sibling flag, `--if-dirty`, is deprecated
+  *and ignored*, so passing it does nothing at all.
 
 ```bash
 datalad drop <path>

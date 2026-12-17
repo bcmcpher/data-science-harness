@@ -72,7 +72,7 @@ run the returned command under `datalad run`.
     naming the converter, version, and scope and carrying `DSH-Binding`:
     ```bash
     datalad save -m "$(printf 'track-curation: post-bidsify <converter> <version> on <scope>\n\nDSH-Op: raw-to-bids\nDSH-Stage: curate\nDSH-Binding: <binding from step 3a>')" \
-      sourcedata/imaging/curation_status.tsv sourcedata/imaging/.curation_statuses logs/track_curation
+      sourcedata/imaging/curation_status.tsv sourcedata/imaging/.curation_statuses logs/nipoppy/track_curation
     ```
     `curation_status.tsv` is a symlink to a timestamped copy in `.curation_statuses/`; save both,
     or the commit records a dangling link.

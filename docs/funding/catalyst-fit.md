@@ -142,9 +142,10 @@ these in order and instructs *"Do not soften this."*
    harness's effect on work quality is a design argument, not a measurement. This is the limitation a
    reader should take away, and it goes first.
 2. **Tool-tested is not agent-evaluated.** Both planes are complete — 37 planner skills over 23
-   plugins and 64 skills, specified by 23 specs. Every capability has a toolbox (`datalad` 19 verb
-   references, `containers` 5, `annotate`/`nipoppy`/`compendium` 4 each, `archive`/`heudiconv` 3
-   each, `liab` 2, `bids` 1), and locked per-tool test environments (`bin/test-envs`) now exercise
+   plugins and 61 skills, specified by 23 specs. Every capability has a toolbox (`datalad` 1 router
+   skill / 19 verb references, `nipoppy` 1 router skill / 4 topic references, `containers` 5,
+   `annotate`/`compendium` 4 each, `archive`/`heudiconv` 3 each, `liab` 2, `bids` 1), and locked
+   per-tool test environments (`bin/test-envs`) now exercise
    real DataLad, containers (including Neurodocker and ReproNim/containers), Nipoppy, HeuDiConv +
    dcm2niix, con-duct, PyNIDM, Neurobagel, ReproSchema, MyST, pyinfra `--dry`, and Zenodo sandbox
    deposits. Production Zenodo, OSF and DataCite, Jupyter Book, `repo2data`, MCP bundle execution,
