@@ -18,7 +18,6 @@ policies; the `liab-cli` toolbox holds `pyinfra` for the deployment and `forgejo
 creation on an instance that already runs, plus the offline tool check the doer runs first. Standing
 an instance up stays in the declarative deployment, because a host configured by ad hoc commands
 cannot be planned, diffed or rebuilt.
-
 ## Requirements
 ### Requirement: The liab doer owns infrastructure-deployment mechanics
 
@@ -67,13 +66,16 @@ were not, and MUST NOT re-run automatically.
 
 ### Requirement: The toolbox provides one skill per tool
 
-`plugins/liab-cli/` MUST provide `user-invocable: true` skills for `pyinfra` and `forgejo`, each with
-an `argument-hint` and scoped `allowed-tools`.
+`plugins/liab-cli/` MUST provide a single `user-invocable: true` router skill (`liab-cli`) that
+runs `scripts/check-tools.sh` and routes by tool to two references under
+`skills/liab-cli/references/` (`pyinfra.md`, `forgejo.md`), preserving plan-by-default, explicit
+apply confirmation, and the refusal to guess repository visibility.
 
-#### Scenario: A user drives a tool directly
+#### Scenario: Planning a deployment
 
-- **WHEN** a user invokes the `pyinfra` skill without a planner
-- **THEN** the skill runs standalone and defaults to a plan rather than an apply
+- **WHEN** the liab doer plans a Lab-in-a-Box deployment
+- **THEN** `liab-cli` runs `scripts/check-tools.sh` and follows `references/pyinfra.md` in plan
+  mode by default
 
 ### Requirement: Every operation returns a structured result
 

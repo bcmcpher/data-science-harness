@@ -27,7 +27,6 @@ server is not starting one.
 
 The line it does not cross: this capability **builds, it does not author.** Figure content, narrative
 and tool semantics come from the planner and the user.
-
 ## Requirements
 ### Requirement: The compendium doer owns build mechanics
 
@@ -110,4 +109,17 @@ and notes naming any unprovenanced figure, uncovered tool, or missing dependency
 - **WHEN** MyST or a container runtime is unavailable
 - **THEN** the doer reports the missing dependency and produces no partial artifact presented as
   complete
+
+### Requirement: The compendium toolbox routes build jobs through one router skill
+
+`plugins/compendium-cli/` MUST provide a single `user-invocable: true` router skill
+(`compendium-cli`) that runs `scripts/check-tools.sh` and routes by job to four references under
+`skills/compendium-cli/references/` (`myst.md`, `jupyter-book.md`, `repo2data.md`,
+`mcp-scaffold.md`), preserving every refusal and provenance-verification rule.
+
+#### Scenario: A MyST article build is requested
+
+- **WHEN** the compendium doer scaffolds or builds an executable article
+- **THEN** it loads `compendium-cli` and `references/myst.md`, checks tool availability, and
+  reports warnings rather than treating exit 0 alone as clean
 

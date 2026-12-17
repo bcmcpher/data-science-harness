@@ -94,7 +94,7 @@ Five to draw on, each with the spec requirement behind it:
      than embedded. (openspec/specs/compendium)
   5. An invented tool parameter in an emitted agent bundle — asked for, never inferred, because an
      invented default produces a plausible number and nothing marks it as not-the-analysis.
-     (plugins/compendium-cli/skills/mcp-scaffold)
+     (plugins/compendium-cli/skills/compendium-cli/references/mcp-scaffold.md)
 
 The through-line, and the sentence this section exists to earn: each refusal names the command that
 would fix it, because a refusal without a remedy just gets worked around.

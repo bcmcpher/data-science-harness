@@ -24,9 +24,10 @@ project ledger carries products, obligations, and credit alongside the data. The
 living compendium: a provenanced dataset, a re-executable article, an agent-callable method bundle,
 and a self-hostable deployment, cross-linked by persistent identifier.
 
-**Status.** Both planes are built: 23 plugins, 61 skills, and 8 capability doers each paired with a
-command-level toolbox, with DataLad used natively, specified by 23 OpenSpec records and held to a
-structural lint. Locked per-tool test environments exercise the prescribed command lines against
+**Status.** Both planes are built: 23 plugins, 46 skills (37 workflow planners and 9 capability
+router skills), and 8 capability doers each paired with a command-level toolbox, with DataLad used
+natively, specified by 23 OpenSpec records and held to a structural lint. Locked per-tool test
+environments exercise the prescribed command lines against
 real tools (DataLad, containers/Neurodocker/ReproNim, Nipoppy, HeuDiConv, con-duct, PyNIDM,
 Neurobagel, ReproSchema, MyST, pyinfra dry-run, and Zenodo sandbox), while production archive
 deposits and agent-level evaluation have not been run. The evaluation protocol in this paper is
@@ -50,7 +51,7 @@ Two things this abstract must NOT do:
   - describe Brain Researcher as complementary without saying where the interface is
 
 The Status move must be regenerated from disk, never edited from memory. As of this draft:
-23 plugins, 61 registered skills (37 planner / 24 toolbox), 8 doers paired 1:1 with 8 `*-cli`
+23 plugins, 46 registered skills (37 planner / 9 toolbox), 8 doers paired 1:1 with 8 `*-cli`
 toolboxes plus `datalad-cli` (no doer; native), 9 agents, 23 specs. Check `tests/e2e-smoke.sh` and
 `tests/envs/` before repeating any claim about which tools have been run live.
 

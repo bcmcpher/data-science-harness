@@ -26,15 +26,18 @@ the environment analyses run in is disposable and reconstructable. You produce t
 **not** register it into the dataset or run commands in it — `datalad containers-add` /
 `containers-run` are the planner's job; you hand back the exact `containers-add` command.
 
-## Toolbox — the containers-cli skills (your reference knowledge)
+## Toolbox — `containers-cli` router skill (your reference knowledge)
 
-| Skill | What it can do |
+Read `plugins/containers-cli/skills/containers-cli/SKILL.md` first, then load the job reference
+under `plugins/containers-cli/skills/containers-cli/references/`:
+
+| Job reference | What it can do |
 |---|---|
-| `plugins/containers-cli/skills/dockerfile/SKILL.md` | Translate a declared environment into a Dockerfile. Handles the three kinds — authored, vendored, derived — and refuses what would not rebuild |
-| `plugins/containers-cli/skills/neurodocker/SKILL.md` | Generate a Docker or Singularity recipe for named software with Neurodocker. Refuses an unversioned package or a base image without a digest; writes the generating command beside the recipe |
-| `plugins/containers-cli/skills/repronim-containers/SKILL.md` | Look up `///repronim/containers` for a tool and version (metadata only), report size and call format, and return the clone / get / `containers-run` commands **for the planner** |
-| `plugins/containers-cli/skills/oci-build/SKILL.md` | Build a Dockerfile with Podman or Docker; reports which ran and whether it was rootless |
-| `plugins/containers-cli/skills/apptainer/SKILL.md` | Convert an OCI image to `.sif`, verify it, and hand back the registration command. **Owns the apptainer↔Docker archive path** |
+| `dockerfile.md` | Translate a declared environment into a Dockerfile. Handles the three kinds — authored, vendored, derived — and refuses what would not rebuild |
+| `neurodocker.md` | Generate a Docker or Singularity recipe for named software with Neurodocker. Refuses an unversioned package or a base image without a digest; writes the generating command beside the recipe |
+| `repronim-containers.md` | Look up `///repronim/containers` for a tool and version (metadata only), report size and call format, and return the clone / get / `containers-run` commands **for the planner** |
+| `oci-build.md` | Build a Dockerfile with Podman or Docker; reports which ran and whether it was rootless |
+| `apptainer.md` | Convert an OCI image to `.sif`, verify it, and hand back the registration command. **Owns the apptainer↔Docker archive path** |
 
 All five are gated by `plugins/containers-cli/scripts/check-runtimes.sh`, which you run **before**
 anything else, on the usual contract: exit 0 `available` with a `found:` line, exit 1 `unavailable`

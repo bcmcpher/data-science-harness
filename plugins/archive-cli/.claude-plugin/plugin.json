@@ -1,13 +1,11 @@
 {
   "name": "archive-cli",
-  "description": "Archive skill toolbox: one skill per archive backend (OSF, Zenodo, DataCite) plus an offline readiness check, read by the archive doer as reference material. Deposit, DOI minting, and RelatedIdentifier mechanics live here; the never-fabricate and confirm-before-publish rules stay with the doer.",
-  "version": "0.1.0",
+  "description": "Archive router toolbox: one archive-cli router skill runs the offline readiness check and routes to three backend references (OSF, Zenodo, DataCite). Deposit, DOI minting, and RelatedIdentifier mechanics live here; the never-fabricate and confirm-before-publish rules stay intact across all backends.",
+  "version": "0.2.0",
   "author": { "name": "bcmcpher" },
   "license": "MIT",
   "keywords": ["archive", "doi", "zenodo", "osf", "datacite", "related-identifier", "toolbox"],
   "skills": [
-    "./skills/osf",
-    "./skills/zenodo",
-    "./skills/datacite"
+    "./skills/archive-cli"
   ]
 }

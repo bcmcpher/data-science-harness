@@ -1,15 +1,11 @@
 {
   "name": "containers-cli",
-  "description": "Containers skill toolbox, split by job rather than by binary: dockerfile translates a project's declared environment into a Dockerfile and refuses when what it declares would not rebuild, neurodocker generates a pinned recipe when the user names software rather than a manifest, repronim-containers finds a ready-built image in ReproNim/containers before anything is built, oci-build builds with Podman or Docker and reports which runtime and whether it was rootless, and apptainer converts the result to the .sif a cluster runs — plus the offline runtime check the containers doer runs first. It holds two pins that look like pedantry and are not: an unpinned manifest and a mutable image tag both produce containers that run, produce numbers, and do not rebuild.",
-  "version": "0.1.0",
+  "description": "Containers router toolbox, split by job rather than by binary: one containers-cli router skill runs the offline runtime check first and routes to five references — dockerfile (translate a declared environment and refuse what would not rebuild), neurodocker (pinned recipes for named neuroimaging software), repronim-containers (check ReproNim/containers before building), oci-build (Podman or Docker with rootless reporting), and apptainer (convert to .sif via docker-archive:// and verify). It holds two pins that look like pedantry and are not: an unpinned manifest and a mutable image tag both produce containers that run, produce numbers, and do not rebuild.",
+  "version": "0.2.0",
   "author": { "name": "bcmcpher" },
   "license": "MIT",
   "keywords": ["docker", "dockerfile", "podman", "apptainer", "singularity", "oci", "containers", "reproducibility", "portability", "hpc", "fmriprep", "toolbox", "capability", "neurodocker", "repronim"],
   "skills": [
-    "./skills/dockerfile",
-    "./skills/neurodocker",
-    "./skills/repronim-containers",
-    "./skills/oci-build",
-    "./skills/apptainer"
+    "./skills/containers-cli"
   ]
 }

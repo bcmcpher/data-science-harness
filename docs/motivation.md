@@ -1,11 +1,13 @@
 # Why this exists
 
 > **Status: both planes are built, most capability tools are exercised via locked test environments,
-> and agent-level evaluation has not been run.** Twenty-three plugins, 61 skills, and 9 agents are on
-> disk, structurally checked, and specified by 23 specs. Beneath them, `datalad` (19 verb references)
-> and `nipoppy` (4 topic references) each use 1 router skill, `containers` has 5 skills, `annotate`
-> and `compendium` 4 each, `archive` and `heudiconv` 3 each, `liab` 2, and `bids` 1 — so every
-> capability has a toolbox beneath it. Locked per-tool test environments (`bin/test-envs`) now
+> and agent-level evaluation has not been run.** Twenty-three plugins, 46 skills (37 planner + 9
+> capability router skills), and 9 agents are on disk, structurally checked, and specified by 23
+> specs. Every capability has a single-router toolbox (`datalad` 19 verb references, `nipoppy-cli` 4
+> topic references, `containers-cli` 5 job references, `annotate-cli` 4 backend references,
+> `compendium-cli` 4 job references, `archive-cli` 3 backend references, `heudiconv-cli` 3 pass
+> references, `liab-cli` 2 tool references, `bids-validator` 1 skill). Locked per-tool test
+> environments (`bin/test-envs`) now
 > exercise real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers),
 > `nipoppy`, `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`,
 > `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). Production Zenodo, OSF,

@@ -1,15 +1,13 @@
 {
   "name": "heudiconv-cli",
-  "description": "HeuDiConv skill toolbox, split by pass: heudiconv-inspect runs the first pass into a scratch directory outside the dataset and checks whether series names follow ReproIn, heudiconv-heuristic selects reproin or writes a custom heuristic scaffold under code/heuristics/ for user confirmation, and heudiconv-convert constructs the second-pass conversion command with declared inputs, outputs and bindings without ever running it or using --datalad. Includes an offline presence and version check for heudiconv and dcm2niix.",
-  "version": "0.1.0",
+  "description": "HeuDiConv router toolbox: one heudiconv-cli router skill runs scripts/check-heudiconv.sh and routes by pass to three references — inspect (first pass into scratch outside the dataset + ReproIn detection), heuristic (select reproin or scaffold code/heuristics/<name>.py for user confirmation), and convert (construct the second-pass command with declared inputs, outputs, .heudiconv/ annex rule, and both bindings without executing it or using --datalad).",
+  "version": "0.2.0",
   "author": {
     "name": "bcmcpher"
   },
   "license": "MIT",
   "keywords": ["heudiconv", "reproin", "dcm2niix", "dicom", "bids", "neuroimaging", "toolbox", "capability"],
   "skills": [
-    "./skills/heudiconv-inspect",
-    "./skills/heudiconv-heuristic",
-    "./skills/heudiconv-convert"
+    "./skills/heudiconv-cli"
   ]
 }

@@ -29,8 +29,8 @@ sets no token, so it always skips there.
 
 ## What the block does
 
-Each step carries a comment naming the `zenodo` skill step it mirrors
-(`plugins/archive-cli/skills/zenodo/SKILL.md`):
+Each step carries a comment naming the `zenodo` reference step it mirrors
+(`plugins/archive-cli/skills/archive-cli/references/zenodo.md`):
 
 | Skill step | Calls | Asserted |
 |---|---|---|

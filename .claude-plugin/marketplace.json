@@ -51,7 +51,7 @@
     {
       "name": "containers-cli",
       "source": "./plugins/containers-cli",
-      "description": "Containers skill toolbox, split by job rather than by binary: dockerfile translates a declared environment into a Dockerfile and refuses when what it declares would not rebuild, neurodocker generates a pinned recipe for named software, repronim-containers finds a ready-built image in ReproNim/containers, oci-build builds it with Podman or Docker and says which ran and whether it was rootless, apptainer converts the result to the .sif a cluster runs. Two pins it will not waive: an unpinned manifest and a mutable image tag both yield containers that run and do not rebuild."
+      "description": "Containers router toolbox: one containers-cli router skill runs the offline runtime check and routes by job to five references (dockerfile, neurodocker, repronim-containers, oci-build, apptainer). Two pins it will not waive: an unpinned manifest and a mutable image tag both yield containers that run and do not rebuild."
     },
     {
       "name": "bids",
@@ -91,7 +91,7 @@
     {
       "name": "archive-cli",
       "source": "./plugins/archive-cli",
-      "description": "Archive skill toolbox: one skill per backend (OSF, Zenodo, DataCite) for deposit, DOI minting and related identifiers, plus the offline readiness check the archive doer runs before any deposit."
+      "description": "Archive router toolbox: one archive-cli router skill runs the offline readiness check and routes to three backend references (OSF, Zenodo, DataCite) for deposit, DOI minting and related identifiers."
     },
     {
       "name": "bids-cli",
@@ -101,17 +101,17 @@
     {
       "name": "liab-cli",
       "source": "./plugins/liab-cli",
-      "description": "Lab-in-a-Box skill toolbox: pyinfra deployment planning and, on an explicit target-naming instruction, application; forgejo repository creation on an instance that already runs — plus the offline check the liab doer runs first. Plan-by-default is a constraint rather than a preference, because the blast radius is a machine rather than a working tree, and forgejo refuses to guess a repository's visibility because neither answer is undoable. Advances STAMPED Distributability."
+      "description": "Lab-in-a-Box router toolbox: one liab-cli router skill runs the offline tool check and routes to pyinfra (plan-by-default deployment, target-naming apply confirmation) and forgejo (repository creation on an already-running instance with explicit visibility). Advances STAMPED Distributability."
     },
     {
       "name": "compendium-cli",
       "source": "./plugins/compendium-cli",
-      "description": "Compendium skill toolbox: MyST project scaffolding and building, Jupyter Book builds that report what was executed rather than only what rendered, repo2data fetches constructed as recorded runs, and MCP bundle scaffolding checked against the harness's own lint — plus the offline check the compendium doer runs first. Each is explicit about what a green result does not prove: building a document is not making it reproducible, a MyST build exits 0 with unresolved references so a clean build is never reported without its warnings, a fetch is not provenance, and a bundle emitted in the harness format is a claim until the lint has run over it."
+      "description": "Compendium router toolbox: one compendium-cli router skill runs the offline tool check and routes to four job references (myst, jupyter-book, repo2data, mcp-scaffold). Each is explicit about what a green result does not prove: building a document is not making it reproducible, a MyST build exits 0 with unresolved references so warnings are always reported, a fetch is not provenance, and an agent bundle is a claim until the lint has run over it."
     },
     {
       "name": "annotate-cli",
       "source": "./plugins/annotate-cli",
-      "description": "Annotate skill toolbox: one skill per annotation tool (bagel-cli for Neurobagel, pynidm for NIDM, reproschema for instrument schemas, snomed-lookup for clinical codes), plus the offline per-backend check the annotate doer runs first. Most of them validate terms rather than find them, and each says so."
+      "description": "Annotate router toolbox: one annotate-cli router skill runs the offline per-backend check and routes to four backend references (bagel-cli for Neurobagel, pynidm for NIDM, reproschema for instrument schemas, snomed-lookup for clinical codes). Most validate terms rather than find them, and each says so."
     },
     {
       "name": "heudiconv",
@@ -121,7 +121,7 @@
     {
       "name": "heudiconv-cli",
       "source": "./plugins/heudiconv-cli",
-      "description": "HeuDiConv skill toolbox, split by pass: heudiconv-inspect runs the first pass into a scratch directory and checks ReproIn naming, heudiconv-heuristic selects reproin or scaffolds code/heuristics/<name>.py, and heudiconv-convert constructs the second-pass command without running it or passing --datalad, plus an offline check for heudiconv and dcm2niix."
+      "description": "HeuDiConv router toolbox: one heudiconv-cli router skill runs the offline heudiconv/dcm2niix check and routes by pass to three references — inspect (scratch pass 1 + ReproIn detection), heuristic (reproin or code/heuristics/<name>.py scaffold), and convert (second-pass command construction without executing or passing --datalad)."
     }
   ]
 }

@@ -513,8 +513,14 @@ skip "DataCite live deposit — no test account; not exercised by this suite"
 # only when DSH_ZENODO_SANDBOX_TOKEN is set; ZENODO_TOKEN, which may be a production token, is never
 # read. Sandbox DOIs carry the 10.5072 test prefix and resolve nowhere public, so the assertions
 # check the prefix rather than resolution. The token goes through a header file so a failing `step`
-# cannot print it in its command echo. Each step names the zenodo skill step it mirrors
-# (plugins/archive-cli/skills/zenodo/SKILL.md). Every run leaves two published sandbox records.
+# cannot print it in its command echo. Each step names the zenodo reference step it mirrors
+# (plugins/archive-cli/skills/archive-cli/references/zenodo.md). Every run leaves two published sandbox records.
+assert "archive-cli provides an archive-cli router skill" \
+       "[ -f '$REPO/plugins/archive-cli/skills/archive-cli/SKILL.md' ]"
+for ABK in osf zenodo datacite; do
+  assert "archive-cli provides a $ABK reference" \
+         "[ -f '$REPO/plugins/archive-cli/skills/archive-cli/references/$ABK.md' ]"
+done
 if [ -z "${DSH_ZENODO_SANDBOX_TOKEN:-}" ]; then
   echo "  SKIP: Zenodo sandbox deposit (set DSH_ZENODO_SANDBOX_TOKEN to run it)"
 elif ! command -v curl >/dev/null; then
@@ -738,12 +744,14 @@ echo; echo "## liab (tool gate; a deploy plan touches no network) [gated on pyin
 # tested: it needs a disposable host, and the doer states that verification gap rather than implying
 # coverage.
 LIABCHK="$REPO/plugins/liab-cli/scripts/check-tools.sh"
-assert "liab-cli provides a pyinfra skill to invoke" \
-       "[ -f '$REPO/plugins/liab-cli/skills/pyinfra/SKILL.md' ]"
+assert "liab-cli provides a liab-cli router skill" \
+       "[ -f '$REPO/plugins/liab-cli/skills/liab-cli/SKILL.md' ]"
+assert "liab-cli provides a pyinfra reference" \
+       "[ -f '$REPO/plugins/liab-cli/skills/liab-cli/references/pyinfra.md' ]"
 PRC=$(rc_of bash "$LIABCHK" pyinfra)
 assert "pyinfra gate answers available (0) or unavailable (1)" "[ $PRC -eq 0 ] || [ $PRC -eq 1 ]"
-assert "liab-cli provides a forgejo skill to invoke" \
-       "[ -f '$REPO/plugins/liab-cli/skills/forgejo/SKILL.md' ]"
+assert "liab-cli provides a forgejo reference" \
+       "[ -f '$REPO/plugins/liab-cli/skills/liab-cli/references/forgejo.md' ]"
 # forgejo is credential-gated rather than binary-gated. With nothing exported it must refuse and name
 # both what is missing and how to supply it; a self-hosted instance has no default hostname, so
 # FORGEJO_URL is a hard requirement rather than something to infer.
@@ -809,18 +817,20 @@ echo; echo "## compendium (tool gate; a scaffolded MyST project builds) [gated o
 # perfectly and reproduces nothing, which is why figure provenance is the doer's check and not a
 # property of a green build.
 COMPCHK="$REPO/plugins/compendium-cli/scripts/check-tools.sh"
-assert "compendium-cli provides a myst skill to invoke" \
-       "[ -f '$REPO/plugins/compendium-cli/skills/myst/SKILL.md' ]"
+assert "compendium-cli provides a compendium-cli router skill" \
+       "[ -f '$REPO/plugins/compendium-cli/skills/compendium-cli/SKILL.md' ]"
+assert "compendium-cli provides a myst reference" \
+       "[ -f '$REPO/plugins/compendium-cli/skills/compendium-cli/references/myst.md' ]"
 # --project names where a package.json-declared mystmd lives; without it the gate would answer from
 # the e2e's scaffolded dataset, which has no node_modules, and report a tool the repo does have as
 # unavailable.
 MRC=$(rc_of bash "$COMPCHK" myst --project "$REPO")
 assert "myst gate answers available (0) or unavailable (1)" "[ $MRC -eq 0 ] || [ $MRC -eq 1 ]"
-# jupyter-book, repo2data and mcp-scaffold now have skills behind them, so the gate must answer
+# jupyter-book, repo2data and mcp-scaffold now have references behind them, so the gate must answer
 # available/unavailable rather than the usage error it returned while they were unbuilt.
 for BUILT in jupyter-book repo2data mcp-scaffold; do
-  assert "compendium-cli provides a $BUILT skill to invoke" \
-         "[ -f '$REPO/plugins/compendium-cli/skills/$BUILT/SKILL.md' ]"
+  assert "compendium-cli provides a $BUILT reference" \
+         "[ -f '$REPO/plugins/compendium-cli/skills/compendium-cli/references/$BUILT.md' ]"
   BRC=$(rc_of bash "$COMPCHK" "$BUILT")
   assert "$BUILT gate answers available (0) or unavailable (1)" "[ $BRC -eq 0 ] || [ $BRC -eq 1 ]"
 done
@@ -889,9 +899,11 @@ echo; echo "## containers-cli (runtime gates; the pins the toolbox will not waiv
 # the two pinning rules are actually written down where a skill will read them.
 CONCHK="$REPO/plugins/containers-cli/scripts/check-runtimes.sh"
 assert "containers-cli ships the runtime gate" "[ -x '$CONCHK' ]"
+assert "containers-cli provides a containers-cli router skill" \
+       "[ -f '$REPO/plugins/containers-cli/skills/containers-cli/SKILL.md' ]"
 for CSKILL in dockerfile neurodocker repronim-containers oci-build apptainer; do
-  assert "containers-cli provides a $CSKILL skill to invoke" \
-         "[ -f '$REPO/plugins/containers-cli/skills/$CSKILL/SKILL.md' ]"
+  assert "containers-cli provides a $CSKILL reference" \
+         "[ -f '$REPO/plugins/containers-cli/skills/containers-cli/references/$CSKILL.md' ]"
 done
 for RT in docker podman apptainer oci digest neurodocker; do
   RTRC=$(rc_of bash "$CONCHK" "$RT")
@@ -927,28 +939,28 @@ fi
 
 # The apptainer<->Docker archive path is the most easily-lost fact in this capability: apptainer
 # 1.1.x cannot read a modern Docker daemon, and the failure reads as a broken image rather than an
-# API mismatch. Assert it is written in the skill, not only remembered by an agent.
-APPSKILL="$REPO/plugins/containers-cli/skills/apptainer/SKILL.md"
-assert_grep "the apptainer skill carries the docker-archive path"  "docker-archive://" "$APPSKILL"
-assert_grep "the apptainer skill warns against docker-daemon"      "docker-daemon://"  "$APPSKILL"
-assert "the apptainer skill forbids rather than recommends docker-daemon" \
+# API mismatch. Assert it is written in the reference, not only remembered by an agent.
+APPSKILL="$REPO/plugins/containers-cli/skills/containers-cli/references/apptainer.md"
+assert_grep "the apptainer reference carries the docker-archive path"  "docker-archive://" "$APPSKILL"
+assert_grep "the apptainer reference warns against docker-daemon"      "docker-daemon://"  "$APPSKILL"
+assert "the apptainer reference forbids rather than recommends docker-daemon" \
        "grep -q 'Never use .docker-daemon' '$APPSKILL'"
 
 # The two pins the capability exists to hold. Both produce containers that run and do not rebuild,
-# so both have to be refusals in the skill text rather than advice.
-DFSKILL="$REPO/plugins/containers-cli/skills/dockerfile/SKILL.md"
-assert_grep "the dockerfile skill refuses a mutable tag as a pin"  "tag is not a pin"  "$DFSKILL"
-assert_grep "the dockerfile skill distinguishes unpinned from over-pinned" "over-pinned" "$DFSKILL"
-assert_grep "the dockerfile skill names the three environment kinds" "derived" "$DFSKILL"
+# so both have to be refusals in the reference text rather than advice.
+DFSKILL="$REPO/plugins/containers-cli/skills/containers-cli/references/dockerfile.md"
+assert_grep "the dockerfile reference refuses a mutable tag as a pin"  "tag is not a pin"  "$DFSKILL"
+assert_grep "the dockerfile reference distinguishes unpinned from over-pinned" "over-pinned" "$DFSKILL"
+assert_grep "the dockerfile reference names the three environment kinds" "derived" "$DFSKILL"
 
 # Neurodocker and ReproNim/containers (repronim-containers). Both must stay cheap on disk: nothing
 # here pulls an image, the catalog clone is metadata only, and an image run needs a second opt-in.
-NDSKILL="$REPO/plugins/containers-cli/skills/neurodocker/SKILL.md"
-RNSKILL="$REPO/plugins/containers-cli/skills/repronim-containers/SKILL.md"
-assert_grep "the neurodocker skill refuses an unversioned software flag" "Never generate with an unversioned" "$NDSKILL"
-assert_grep "the neurodocker skill records its own version beside the recipe" "neurodocker.sh" "$NDSKILL"
-assert_grep "the repronim-containers skill never fetches during a lookup" "Never fetch annex content" "$RNSKILL"
-assert_grep "the repronim-containers skill removes its temporary clone" "Never leave the temporary clone" "$RNSKILL"
+NDSKILL="$REPO/plugins/containers-cli/skills/containers-cli/references/neurodocker.md"
+RNSKILL="$REPO/plugins/containers-cli/skills/containers-cli/references/repronim-containers.md"
+assert_grep "the neurodocker reference refuses an unversioned software flag" "Never generate with an unversioned" "$NDSKILL"
+assert_grep "the neurodocker reference records its own version beside the recipe" "neurodocker.sh" "$NDSKILL"
+assert_grep "the repronim-containers reference never fetches during a lookup" "Never fetch annex content" "$RNSKILL"
+assert_grep "the repronim-containers reference removes its temporary clone" "Never leave the temporary clone" "$RNSKILL"
 assert_grep "the neurodocker gate never pulls" "never pulls" "$CONCHK"
 
 # --- neurodocker generate (offline). A fake all-zero digest: generation renders templates and
@@ -1110,9 +1122,11 @@ assert "unknown annotate backend is a usage error (exit 2)" "[ $ABRC -eq 2 ]"
 # half-built state the repo treats as worse than an absent capability. Install state is not asserted
 # (none of these tools is in environment.yml), the per-backend contract is: it names itself, answers
 # 0 or 1 and never crashes, and when unavailable it says how to enable it.
+assert "annotate-cli provides an annotate-cli router skill" \
+       "[ -f '$REPO/plugins/annotate-cli/skills/annotate-cli/SKILL.md' ]"
 for pair in bagel:bagel-cli pynidm:pynidm reproschema:reproschema snomed:snomed-lookup; do
   BK="${pair%%:*}"; SK="${pair##*:}"
-  assert "backend $BK has an annotate-cli skill to invoke" "[ -f '$REPO/plugins/annotate-cli/skills/$SK/SKILL.md' ]"
+  assert "backend $BK has an annotate-cli reference" "[ -f '$REPO/plugins/annotate-cli/skills/annotate-cli/references/$SK.md' ]"
   PRC=$(rc_of bash "$BACKENDS" "$BK")
   assert "backend $BK answers available (0) or unavailable (1)" "[ $PRC -eq 0 ] || [ $PRC -eq 1 ]"
   bash "$BACKENDS" "$BK" > "$WORKDIR/backend-$BK.txt" 2>&1 || true
@@ -1339,6 +1353,12 @@ fi
 # tested against heudiconv 1.5.1 + dcm2niix 1.0.20240202). Runs on DSH_DICOM_DIR or, with
 # DSH_NET=1, downloads two ReproIn phantom DICOMs (~296 KB) from nipy/heudiconv v1.5.1.
 HC_CHECK="$REPO/plugins/heudiconv-cli/scripts/check-heudiconv.sh"
+assert "heudiconv-cli provides a heudiconv-cli router skill" \
+       "[ -f '$REPO/plugins/heudiconv-cli/skills/heudiconv-cli/SKILL.md' ]"
+for HP in inspect heuristic convert; do
+  assert "heudiconv-cli provides a $HP pass reference" \
+         "[ -f '$REPO/plugins/heudiconv-cli/skills/heudiconv-cli/references/$HP.md' ]"
+done
 if tool_env_ready heudiconv heudiconv; then
   if ! command -v dcm2niix >/dev/null 2>&1; then
     skip "heudiconv live — dcm2niix not on PATH"

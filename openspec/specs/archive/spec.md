@@ -101,20 +101,16 @@ The doer MUST NOT decide what to release or how to version it.
 
 ### Requirement: The toolbox provides one skill per archive backend
 
-`plugins/archive-cli/` MUST provide a `user-invocable: true` skill for each of `osf`, `zenodo`, and
-`datacite`, each with an `argument-hint` and `allowed-tools` scoped to that backend. The archive doer
-MUST consult the matching skill rather than carrying backend detail inline.
+`plugins/archive-cli/` MUST provide a single `user-invocable: true` router skill (`archive-cli`)
+that runs `scripts/check-readiness.sh` and routes by backend to three references under
+`skills/archive-cli/references/` (`zenodo.md`, `osf.md`, `datacite.md`), preserving every
+readiness gate, relate-merge rule, and refusal.
 
-#### Scenario: The doer deposits to Zenodo
+#### Scenario: A Zenodo deposit is requested
 
-- **WHEN** a Zenodo deposit is requested
-- **THEN** the doer follows the `zenodo` skill's steps and constraints to construct the calls
-
-#### Scenario: A user drives a backend directly
-
-- **WHEN** a user invokes the `osf` skill without a planner
-- **THEN** the skill runs standalone, showing the publishing call and confirming before any
-  irreversible step, and never reporting an identifier the backend did not return
+- **WHEN** the archive doer deposits to Zenodo
+- **THEN** `archive-cli` checks readiness via `scripts/check-readiness.sh zenodo` and follows
+  `references/zenodo.md`
 
 ### Requirement: Readiness is checkable without an agent
 

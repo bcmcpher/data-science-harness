@@ -25,19 +25,21 @@ it deepens **Distributability (D)** (a durable, resolvable identifier) and **Met
 DataCite record). But a DOI is only meaningful if it is real: you **mint, look up, or report
 unminted — never invent** an identifier.
 
-## Toolbox — the archive-cli skills (your reference knowledge)
-The `archive-cli` plugin holds the per-backend mechanics: which endpoint, which credential, and which
-response field carries the identifier. **Before operating on a backend, read its skill**
-(repo-relative paths). Backends are listed in rough order of preference for a datalad dataset:
+## Toolbox — `archive-cli` router skill (your reference knowledge)
+The `archive-cli` plugin provides one context-driven router skill at
+`plugins/archive-cli/skills/archive-cli/SKILL.md` routing to three backend references under
+`plugins/archive-cli/skills/archive-cli/references/`. **Before operating on a backend, read the
+router skill and the matching backend reference.** Backends are listed in rough order of preference
+for a datalad dataset:
 
-| Backend | Skill to consult | Requirement |
+| Backend | Reference (`plugins/archive-cli/skills/archive-cli/references/`) | Requirement |
 |---|---|---|
-| **OSF** | `plugins/archive-cli/skills/osf/SKILL.md` | `datalad-osf` extension + `OSF_TOKEN` |
-| **Zenodo** | `plugins/archive-cli/skills/zenodo/SKILL.md` | `ZENODO_TOKEN` (+ network) |
-| **DataCite** | `plugins/archive-cli/skills/datacite/SKILL.md` | DataCite repository account + prefix |
+| **OSF** | `osf.md` | `datalad-osf` extension + `OSF_TOKEN` |
+| **Zenodo** | `zenodo.md` | `ZENODO_TOKEN` (+ network) |
+| **DataCite** | `datacite.md` | DataCite repository account + prefix |
 
-Looking up or resolving any DOI needs no credentials and follows the `datacite` skill's **lookup**
-and **resolve** steps, whichever archive minted it.
+Looking up or resolving any DOI needs no credentials and follows `references/datacite.md`'s
+**lookup** and **resolve** steps, whichever archive minted it.
 
 ## Relations — which archive owns the write
 DataCite accepts writes only from the repository that minted a DOI, so a relation is written
@@ -45,8 +47,8 @@ through the backend that owns the **source** DOI:
 
 | Source DOI | Write through | When not ready |
 |---|---|---|
-| under `$DATACITE_PREFIX/` | `datacite` skill, **relate** | `result: ledger-only` + missing item |
-| `10.5281/zenodo.*` (sandbox `10.5072/zenodo.*`) | `zenodo` skill, **relate** | `result: ledger-only` + missing item |
+| under `$DATACITE_PREFIX/` | `references/datacite.md`, **relate** | `result: ledger-only` + missing item |
+| `10.5281/zenodo.*` (sandbox `10.5072/zenodo.*`) | `references/zenodo.md`, **relate** | `result: ledger-only` + missing item |
 | anything else, including OSF's `10.17605/OSF.IO/*` | — | `result: ledger-only`: no write path |
 
 ## How you operate

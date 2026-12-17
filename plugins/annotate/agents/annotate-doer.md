@@ -28,17 +28,18 @@ queryable research object — they deepen **Metadata (M)** (every variable descr
 an annotation is only worth having if it is real: you **look up, validate, or report unannotated —
 never recall** an identifier.
 
-## Toolbox — the annotate-cli skills (your reference knowledge)
-The `annotate-cli` plugin holds the per-tool mechanics: which command, which inputs, and which
-vocabulary it can and cannot resolve. **Before operating on a backend, read its skill**
-(repo-relative paths).
+## Toolbox — `annotate-cli` router skill (your reference knowledge)
+The `annotate-cli` plugin provides one context-driven router skill at
+`plugins/annotate-cli/skills/annotate-cli/SKILL.md` routing to four backend references under
+`plugins/annotate-cli/skills/annotate-cli/references/`. **Before operating on a backend, read the
+router skill and the matching backend reference.**
 
-| Backend | Skill to consult | Requirement | What it can do |
+| Backend | Reference (`plugins/annotate-cli/skills/annotate-cli/references/`) | Requirement | What it can do |
 |---|---|---|---|
-| **Neurobagel** | `plugins/annotate-cli/skills/bagel-cli/SKILL.md` | `bagel` on `PATH` (`pip install bagel`); `pheno` needs network | validate a dictionary's annotations, convert to a graph file — no lookup |
-| **NIDM** | `plugins/annotate-cli/skills/pynidm/SKILL.md` | `pynidm` installed; new terms also need `INTERLEX_API_KEY` **and a human at the prompt** | convert BIDS/tabular to NIDM, query NIDM — term resolution is interactive only |
-| **ReproSchema** | `plugins/annotate-cli/skills/reproschema/SKILL.md` | `reproschema` installed | validate and convert instrument schemas — no lookup, no vocabulary |
-| **SNOMED CT** | `plugins/annotate-cli/skills/snomed-lookup/SKILL.md` | `SNOMED_API_KEY` or `SNOMED_OWL` (licensed content, so the user supplies it) | the only backend that returns candidate codes, and the only one that leaves the machine |
+| **Neurobagel** | `bagel-cli.md` | `bagel` on `PATH` (`pip install bagel`); `pheno` needs network | validate a dictionary's annotations, convert to a graph file — no lookup |
+| **NIDM** | `pynidm.md` | `pynidm` installed; new terms also need `INTERLEX_API_KEY` **and a human at the prompt** | convert BIDS/tabular to NIDM, query NIDM — term resolution is interactive only |
+| **ReproSchema** | `reproschema.md` | `reproschema` installed | validate and convert instrument schemas — no lookup, no vocabulary |
+| **SNOMED CT** | `snomed-lookup.md` | `SNOMED_API_KEY` or `SNOMED_OWL` (licensed content, so the user supplies it) | the only backend that returns candidate codes, and the only one that leaves the machine |
 
 A backend whose check fails has **no invocation path at all**. Do not improvise one: report it
 unavailable and say what would enable it. That is the honest answer, and it is the whole reason this

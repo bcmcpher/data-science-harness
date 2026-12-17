@@ -34,9 +34,7 @@ this capability obtains, pins and converts the image that pipeline executes in �
 
 What it does not choose is the science: which packages an analysis needs is the user's, and this
 capability only translates what the project already declared.
-
 ## Requirements
-
 ### Requirement: The built image is reported, not assumed
 
 The doer MUST report the operation, the exact build command, `result`, and the resulting image path,
@@ -251,14 +249,17 @@ success. The toolbox MUST NOT claim that an image runs on a cluster it did not r
 
 ### Requirement: The toolbox is split by job, and each job owns one refusal
 
-The `containers-cli` toolbox MUST provide one skill per job — authoring a Dockerfile, building an
-OCI image, and converting or shipping to Apptainer — rather than one skill per binary, and MUST
-provide an offline check reporting which runtimes are usable.
+The `containers-cli` toolbox MUST provide a single `user-invocable: true` router skill
+(`containers-cli`) that runs the offline runtime check (`scripts/check-runtimes.sh`) and routes by
+job to five references under `skills/containers-cli/references/` (`dockerfile.md`,
+`neurodocker.md`, `repronim-containers.md`, `oci-build.md`, `apptainer.md`), rather than
+registering separate skills per binary or job, while keeping each job's refusal rules intact.
 
 #### Scenario: A runtime is CLI-compatible with another
 
 - **WHEN** a runtime such as Podman accepts the same commands as Docker
-- **THEN** it is handled as a variant within the build skill, not duplicated as a separate skill
+- **THEN** it is handled as a variant within the `oci-build.md` reference, not duplicated as a
+  separate reference
 
 #### Scenario: A caller asks which runtimes are usable
 
@@ -365,3 +366,4 @@ intent rather than Neurodocker command lines.
 - **WHEN** `check-runtimes.sh neurodocker` runs on a host with no binary and no local
   `repronim/neurodocker` image, but with network access
 - **THEN** it reports unavailable, and no image is pulled
+

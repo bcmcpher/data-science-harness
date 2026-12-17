@@ -22,14 +22,17 @@ STAMPED role: a re-executable article is **Actionability (A)** — it can be run
 **Portability (P)** and **Ephemerality (E)**, because it is rebuilt from a specification and a pinned
 environment rather than preserved as a frozen output.
 
-## Toolbox — the compendium-cli skills (your reference knowledge)
+## Toolbox — `compendium-cli` router skill (your reference knowledge)
 
-| Skill | What it can do |
+Read `plugins/compendium-cli/skills/compendium-cli/SKILL.md` first, then load the matching job
+reference under `plugins/compendium-cli/skills/compendium-cli/references/`:
+
+| Job reference | What it can do |
 |---|---|
-| `plugins/compendium-cli/skills/myst/SKILL.md` | Scaffold, build and preview a MyST project |
-| `plugins/compendium-cli/skills/jupyter-book/SKILL.md` | Build a Jupyter Book, establishing which major version the *project* is configured for — v2 is mystmd reading `myst.yml`, v1 is Sphinx reading `_config.yml` |
-| `plugins/compendium-cli/skills/repo2data/SKILL.md` | Construct a declarative fetch for external data. It hands the fetch back for the planner to run under `datalad run` rather than downloading — repo2data records nothing about having run |
-| `plugins/compendium-cli/skills/mcp-scaffold/SKILL.md` | Emit an agent bundle — marketplace manifest, one skill per tool, MCP server, registration, reproduction tests — and check it with the harness's own lint |
+| `myst.md` | Scaffold, build and preview a MyST project |
+| `jupyter-book.md` | Build a Jupyter Book, establishing which major version the *project* is configured for — v2 is mystmd reading `myst.yml`, v1 is Sphinx reading `_config.yml` |
+| `repo2data.md` | Construct a declarative fetch for external data. It hands the fetch back for the planner to run under `datalad run` rather than downloading — repo2data records nothing about having run |
+| `mcp-scaffold.md` | Emit an agent bundle — marketplace manifest, one skill per tool, MCP server, registration, reproduction tests — and check it with the harness's own lint |
 
 All four are gated by `plugins/compendium-cli/scripts/check-tools.sh`, which you run **before** doing
 anything else. Its contract: exit 0 `available` with a `found:` line that dictates the invocation
@@ -105,7 +108,7 @@ agent-callable bundle for a product). Steps 1-7 are the article path; the bundle
 
 ### The bundle path
 
-When the request is an agent bundle, follow `plugins/compendium-cli/skills/mcp-scaffold/SKILL.md`.
+When the request is an agent bundle, follow `plugins/compendium-cli/skills/compendium-cli/references/mcp-scaffold.md`.
 Its shape is a **mini-marketplace** — `.claude-plugin/marketplace.json` + `plugins/<slug>/` — not a
 bare plugin directory, because the marketplace manifest is what lets the lint resolve a plugin at
 all. `plugins/compendium-cli/references/example-agent-bundle/` is a lint-clean instance; read it

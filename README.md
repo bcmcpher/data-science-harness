@@ -2,7 +2,7 @@
 
 A community-driven, harness-agnostic collection of AI assistant configurations for academic data science work — skills, agents, commands, hooks, MCP configs, and planning templates. The content is harness-neutral Markdown; `bin/install.sh` installs to **Claude Code and OpenCode today**, and Cursor, GitHub Copilot, Windsurf and Gemini CLI are the harnesses the format is designed to reach next (see [Install](#install)).
 
-> **Status:** both planes are built — 37 planner skills over 23 plugins / 61 skills / 9 agents, specified by 23 specs in [`openspec/specs/`](openspec/specs). **Every capability now has a toolbox.** Locked per-tool test environments ([`bin/test-envs`](bin/test-envs)) now exercise real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers), `nipoppy`, `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). What remains unexercised live: production Zenodo, OSF and DataCite deposits, Jupyter Book, `repo2data`, MCP bundle execution, SNOMED lookup, `liab` apply — and, above all, **agent-level evaluation** (the e2e suite runs the commands skills prescribe, not an LLM driving them). The [evaluation protocol](docs/evaluation.md) is specified and **unrun**. No number in this repository comes from a measurement. [**Why this exists**](docs/motivation.md) states what is built, what is specified, and what is a gap.
+> **Status:** both planes are built — 37 planner skills and 9 capability router skills over 23 plugins / 46 skills / 9 agents, specified by 23 specs in [`openspec/specs/`](openspec/specs). **Every capability now has a single-router toolbox.** Locked per-tool test environments ([`bin/test-envs`](bin/test-envs)) now exercise real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers), `nipoppy`, `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). What remains unexercised live: production Zenodo, OSF and DataCite deposits, Jupyter Book, `repo2data`, MCP bundle execution, SNOMED lookup, `liab` apply — and, above all, **agent-level evaluation** (the e2e suite runs the commands skills prescribe, not an LLM driving them). The [evaluation protocol](docs/evaluation.md) is specified and **unrun**. No number in this repository comes from a measurement. [**Why this exists**](docs/motivation.md) states what is built, what is specified, and what is a gap.
 
 ---
 
@@ -226,25 +226,25 @@ exception: it has a toolbox and no doer, because it is native to the main thread
 | `nipoppy` | doer | Nipoppy | `nipoppy-doer` | S, T, M, A |
 | `nipoppy-cli` | toolbox | Nipoppy CLI (0.4.8) | 1 skill (`nipoppy-cli`, routing to 4 topic references) | S, T, M, A |
 | `heudiconv` | doer | HeuDiConv / ReproIn | `heudiconv-doer` | S, T, A, M |
-| `heudiconv-cli` | toolbox | HeuDiConv + dcm2niix | 3 skills, one per pass, + offline tool check | S, T, A, M |
+| `heudiconv-cli` | toolbox | HeuDiConv + dcm2niix | 1 router skill (`heudiconv-cli`, 3 pass references) + offline tool check | S, T, A, M |
 | `bids` | doer | bids-validator | `bids-doer` | S, M |
-| `bids-cli` | toolbox | `@bids/validator` / legacy `bids-validator` | 1 skill + offline validator-presence check | S, M |
+| `bids-cli` | toolbox | `@bids/validator` / legacy `bids-validator` | 1 skill (`bids-validator`) + offline validator-presence check | S, M |
 | `containers` | doer | Docker / Podman / Apptainer | `containers-doer` | P, E |
-| `containers-cli` | toolbox | Docker, Podman, Apptainer | 5 skills, one per job (author / generate / find pre-built / build / convert), + offline runtime check | P, E |
+| `containers-cli` | toolbox | Docker, Podman, Apptainer | 1 router skill (`containers-cli`, 5 job references) + offline runtime check | P, E |
 | `archive` | doer | OSF / Zenodo / DataCite | `archive-doer` | D |
-| `archive-cli` | toolbox | OSF / Zenodo / DataCite APIs | 3 skills, one per backend, + offline readiness check | D |
+| `archive-cli` | toolbox | OSF / Zenodo / DataCite APIs | 1 router skill (`archive-cli`, 3 backend references) + offline readiness check | D |
 | `annotate` | doer | Neurobagel / SNOMED / ReproSchema / NIDM | `annotate-doer` | M, A |
-| `annotate-cli` | toolbox | bagel-cli / pynidm / reproschema / SNOMED source | 4 skills, one per backend, + offline per-backend check | M, A |
+| `annotate-cli` | toolbox | bagel-cli / pynidm / reproschema / SNOMED source | 1 router skill (`annotate-cli`, 4 backend references) + offline per-backend check | M, A |
 | `compendium` | doer | MyST / Jupyter Book / repo2data / MCP bundles | `compendium-doer` | A, P, E |
-| `compendium-cli` | toolbox | mystmd, jupyter-book, repo2data | 4 skills, one per build job, + offline tool check | A, P, E |
+| `compendium-cli` | toolbox | mystmd, jupyter-book, repo2data | 1 router skill (`compendium-cli`, 4 job references) + offline tool check | A, P, E |
 | `liab` | doer | pyinfra, Forgejo | `liab-doer` — plans by default | D |
-| `liab-cli` | toolbox | pyinfra, Forgejo | 2 skills + offline tool check | D |
+| `liab-cli` | toolbox | pyinfra, Forgejo | 1 router skill (`liab-cli`, 2 tool references) + offline tool check | D |
 
 Every capability plugin that had an OpenSpec change has now shipped, so there is no planned-plugin
 table here any more, and `openspec/changes/` is empty. What is still open is not depth inside these
 plugins but **execution**: the paths below the gates, described after the table.
 
-The capability plane is the uneven half of the harness. `datalad` (1 skill, 19 verb references) and `nipoppy` (1 skill, 4 topic references) use a single context-driven router skill; `containers` has 5 skills; `annotate` and `compendium` have 4 skills each; `archive` and `heudiconv` have 3 each; `liab` has 2; `bids` has 1. `containers` was the last capability without a toolbox; `add-containers-toolbox`
+All nine capability toolboxes now follow the same **one context-driven router skill per toolbox** pattern (`datalad` → 19 verb references, `nipoppy-cli` → 4 topic references, `containers-cli` → 5 job references, `annotate-cli` → 4 backend references, `compendium-cli` → 4 job references, `archive-cli` → 3 backend references, `heudiconv-cli` → 3 pass references, `liab-cli` → 2 tool references, `bids-validator` → 1 skill). `containers` was the last capability without a toolbox; `add-containers-toolbox`
 built one and reframed the capability around the path people actually use — author a Dockerfile from
 the project's pinned manifest, build it with Docker or Podman, convert it to a `.sif` for a cluster.
 `repronim-containers` added the two ReproNim sources: Neurodocker generates a pinned recipe when the

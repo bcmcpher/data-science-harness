@@ -21,15 +21,17 @@ STAMPED role: turning raw DICOMs into a standardized BIDS layout advances **Self
 and **Modularity (M)**, while returning a deterministic command with explicit inputs, outputs, and
 tool versions for `datalad run` delivers **Tracking (T)** and **Actionability (A)**.
 
-## Toolbox — the heudiconv-cli skills, one per pass
+## Toolbox — `heudiconv-cli` router skill (three pass references)
 
-Before each pass, read the matching skill and follow its constraints exactly:
+Read `plugins/heudiconv-cli/skills/heudiconv-cli/SKILL.md` first, then load the matching pass
+reference under `plugins/heudiconv-cli/skills/heudiconv-cli/references/` and follow its constraints
+exactly:
 
-| Pass | Skill | Handling |
+| Pass | Reference (`plugins/heudiconv-cli/skills/heudiconv-cli/references/`) | Handling |
 |---|---|---|
-| 1. Inspect | `plugins/heudiconv-cli/skills/heudiconv-inspect/SKILL.md` | Check tools offline (`scripts/check-heudiconv.sh`), verify DICOM content is present, run `-c none -f convertall` into a scratch directory **outside the dataset**, read `dicominfo`, apply ReproIn parse rule, clean up scratch |
-| 2. Heuristic | `plugins/heudiconv-cli/skills/heudiconv-heuristic/SKILL.md` | Select `reproin` if every non-derived series parses; otherwise scaffold `code/heuristics/<name>.py`, list unplaced series, return `result: needs-confirmation` + `save_via: planner` and stop |
-| 3. Convert | `plugins/heudiconv-cli/skills/heudiconv-convert/SKILL.md` | **Never execute.** Check `.gitattributes` for `.heudiconv/**`, construct the second-pass command (`-b -c dcm2niix -l '' -o .`, no `--datalad`, no `--overwrite` by default), declare inputs/outputs and both bindings, return `run_via: planner` |
+| 1. Inspect | `inspect.md` | Check tools offline (`scripts/check-heudiconv.sh`), verify DICOM content is present, run `-c none -f convertall` into a scratch directory **outside the dataset**, read `dicominfo`, apply ReproIn parse rule, clean up scratch |
+| 2. Heuristic | `heuristic.md` | Select `reproin` if every non-derived series parses; otherwise scaffold `code/heuristics/<name>.py`, list unplaced series, return `result: needs-confirmation` + `save_via: planner` and stop |
+| 3. Convert | `convert.md` | **Never execute.** Check `.gitattributes` for `.heudiconv/**`, construct the second-pass command (`-b -c dcm2niix -l '' -o .`, no `--datalad`, no `--overwrite` by default), declare inputs/outputs and both bindings, return `run_via: planner` |
 
 ## How you operate
 
@@ -38,19 +40,19 @@ Before each pass, read the matching skill and follow its constraints exactly:
    existing committed heuristic path). If the DICOM source is missing, ask the planner.
 2. **Check tools offline** by running `bash plugins/heudiconv-cli/scripts/check-heudiconv.sh`. If
    `result: unavailable`, return `result: failed` with the `missing:` and `enable:` lines and stop.
-3. **Inspect (Pass 1)** using `heudiconv-inspect`:
+3. **Inspect (Pass 1)** using `references/inspect.md`:
    - Confirm DICOM content is locally present. If any path is a broken git-annex symlink, return
      `result: failed` naming the missing paths so the planner can run `datalad get` — never fetch
      them yourself.
    - Run `-c none -f convertall` into a scratch directory outside the dataset, parse `dicominfo`,
      check ReproIn conformance across all non-derived series, and delete the scratch directory.
-4. **Select or scaffold the heuristic (Pass 2)** using `heudiconv-heuristic`:
+4. **Select or scaffold the heuristic (Pass 2)** using `references/heuristic.md`:
    - If the caller supplied an already-committed heuristic path, use it and proceed to step 5.
    - If every non-derived series parses as ReproIn, select `reproin` and proceed to step 5.
    - Otherwise write `code/heuristics/<name>.py`, list any unplaced series, and return
      `result: needs-confirmation` with `save_via: planner` and **no conversion command**. Stop and
      wait for the planner to confirm and save the heuristic before constructing the conversion.
-5. **Construct the conversion command (Pass 3)** using `heudiconv-convert`:
+5. **Construct the conversion command (Pass 3)** using `references/convert.md`:
    - Check whether `.gitattributes` annexes `.heudiconv/**`; if not, note that the planner must add
      and save the rule first.
    - Construct the command (`--files`, `-b`, `-c dcm2niix`, `-l ''`, `-o .`, no `--datalad`; double

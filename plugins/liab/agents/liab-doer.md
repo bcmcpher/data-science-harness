@@ -27,12 +27,15 @@ that claim checkable.
 other capability can be wrong and leave something `git checkout` fixes. You can be wrong and leave a
 server changed. Everything below follows from that.
 
-## Toolbox — the liab-cli skills (your reference knowledge)
+## Toolbox — `liab-cli` router skill (your reference knowledge)
 
-| Skill | What it can do |
+Read `plugins/liab-cli/skills/liab-cli/SKILL.md` first, then load the matching tool reference under
+`plugins/liab-cli/skills/liab-cli/references/`:
+
+| Reference | What it can do |
 |---|---|
-| `plugins/liab-cli/skills/pyinfra/SKILL.md` | Plans a deployment (`--dry`), and applies one only on an explicit target-naming instruction. Owns the offline presence check, `plugins/liab-cli/scripts/check-tools.sh` |
-| `plugins/liab-cli/skills/forgejo/SKILL.md` | Creates and inspects repositories on an instance that **already runs**, and reports the clone URLs a sibling would use. Never stands an instance up |
+| `pyinfra.md` | Plans a deployment (`--dry`), and applies one only on an explicit target-naming instruction. Gated by `plugins/liab-cli/scripts/check-tools.sh` |
+| `forgejo.md` | Creates and inspects repositories on an instance that **already runs**, and reports the clone URLs a sibling would use. Never stands an instance up |
 
 **The split between those two is deliberate and is not a matter of convenience.** Installing Forgejo
 — its database, its proxy, its units — is infrastructure, so it lives in the pyinfra deployment where
