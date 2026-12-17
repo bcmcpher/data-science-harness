@@ -94,15 +94,21 @@ rather than gesturing at.
 ## Future work
 
 <!--
-  - Run the protocol. Routing pilot first — its ground truth is already derived from the repository,
-    so it is the cheapest to make trustworthy.
-  - Finish the capability plane. Name the changes rather than describing them abstractly:
-    annotate, archive toolbox, compendium, bids/nipoppy depth, liab.
+  - Finish the remaining workflow skills: the manuscript writing skills + `manuscript` sub-agent
+    (docs/writing/SPEC.md) and `analyze/literature-search`.
+  - Close live tool-test gaps in `tests/e2e-smoke.sh` (Jupyter Book, `repo2data`, MCP bundle
+    execution, local SNOMED OWL, `liab` apply, `datalad-next` cloud remotes, live Nipoppy container
+    execution, `@bids/validator` locked env).
   - Extend the ledger to carry consent scope and use restrictions, per
     @botes2026lawinsidemachine's structured-metadata argument. GA4GH's data-use vocabulary is the
     obvious candidate and lands in the same place as controlled-term annotation.
-  - Claim records bound to product identifiers — the integration above.
+  - Claim records bound to product identifiers — the integration above — and richer machine-readable
+    capability descriptors alongside `delegates_to`.
+  - Run the evaluation protocol via `wikiskill`: routing + cost pilot first (including router
+    consolidation ablation), then end-to-end provenance and reproducibility task suites.
   - Dogfood: the first executable article this harness produces should be this paper.
+  - Revisit packaging (`ds-harness` Python CLI + Cursor/Copilot/Windsurf/Gemini CLI adapters) once
+    the skill surface and evaluation settle. See `docs/roadmap.md` for the sequenced order.
 -->
 
 ## Availability

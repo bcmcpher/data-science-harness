@@ -441,6 +441,7 @@ data-science-harness/
 │   ├── end-to-end-workflow.md        # full lifecycle walkthrough
 │   ├── project-ledger.md             # ledger conventions every planner reuses
 │   ├── evaluation.md                 # evaluation protocol (nothing run yet)
+│   ├── roadmap.md                    # sequenced forward roadmap (unbuilt work)
 │   ├── references/                   # motivating literature — references.bib, index, notes
 │   └── writing/                      # manuscript craft reference bundle
 │
@@ -908,14 +909,14 @@ CI checks **structure and specs, not agent behaviour** — see [Evaluating the h
 The forward plan no longer lives in this README. It lives in [`openspec/`](openspec), where each
 proposed change is a validated record rather than a checkbox in a 55 KB file:
 
-- **[`openspec/specs/`](openspec/specs)** — 22 specs describing what the harness *does today*,
+- **[`openspec/specs/`](openspec/specs)** — 23 specs describing what the harness *does today*,
   grounded in the checks that already enforce it (`tests/lint-plugins.py`, `tests/e2e-smoke.sh`,
   `schemas/project.schema.json`).
-- **[`openspec/changes/`](openspec/changes)** — what we have decided to do next. **It is currently
-  empty.** The "deepening the capability plane" roadmap that lived here has shipped: every change it
-  named is archived, `add-containers-toolbox` closed the last hole, and every capability now has a
-  toolbox. An empty `changes/` means the *structure* is finished; it does not mean the work is. What
-  is open is execution, and the honest list of it is the Status note at the top of this file.
+- **[`openspec/changes/`](openspec/changes)** — active proposed changes. **It is currently
+  empty.** The sequenced next phases (remaining manuscript/literature skills, live tool-test
+  coverage, governance/ledger extensions, ReproNim depth, `wikiskill` evaluation, paper dogfooding,
+  and the deferred `ds-harness` packaging CLI) are tracked in [`docs/roadmap.md`](docs/roadmap.md)
+  and enter `openspec/changes/` one change at a time as work begins.
 - **[`openspec/changes/archive/`](openspec/changes/archive)** — changes that shipped. A change leaves
   `changes/` only when its tasks are done and its spec delta has been merged into `specs/`, so the
   open list stays an accurate account of what is *not* built.
