@@ -24,6 +24,15 @@ metrics:
     definition: >
       Clarifying questions asked, corrections issued, and manual fixes applied. A cheaper run that
       needed three corrections is not cheaper.
+  - id: compute_usage
+    type: measured
+    source: >
+      Committed duct logs (`*_info.json` and `*_usage.jsonl`, or legacy `*_usage.json`, under
+      `.duct/logs/`) from run commits carrying a `DSH-Binding: datalad-cli/duct@` line.
+    definition: >
+      Peak memory (RSS), CPU time, and wall-clock per provenanced run commit in a lifecycle stage,
+      reported beside agent cost and never summed with agent `wall_clock`. A stage whose run
+      commits carry no duct binding reports `compute_usage` as unmeasured, not zero.
 
 control:
   kind: harness_off
@@ -47,3 +56,4 @@ invalidators:
   - Comparing runs on different models or from different context-window states.
   - Reporting token counts without manual_interventions.
   - Attributing a cost difference to the harness when it is attributable to conversation length.
+  - Summing compute_usage wall-clock into agent wall_clock (they overlap and measure different things).

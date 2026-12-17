@@ -1,0 +1,13 @@
+{
+  "name": "heudiconv",
+  "description": "HeuDiConv doer (capability plane): the tool subagent that runs HeuDiConv's first-pass DICOM inspection into a scratch directory outside the dataset, selects ReproIn or scaffolds a custom heuristic under code/heuristics/ for confirmation, and constructs the second-pass conversion command with inputs, outputs and bindings for the planner's datalad run. Never runs the conversion and never commits.",
+  "version": "0.1.0",
+  "author": {
+    "name": "bcmcpher"
+  },
+  "license": "MIT",
+  "keywords": ["heudiconv", "reproin", "dcm2niix", "dicom", "bids", "neuroimaging", "doer", "capability"],
+  "agents": [
+    "./agents/heudiconv-doer.md"
+  ]
+}

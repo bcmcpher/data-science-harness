@@ -163,7 +163,11 @@ required.
 
 **Metrics.** Input, output, and cache tokens; priced cost; wall-clock; number of human interventions
 (clarifying questions asked, corrections issued, manual fixes applied) — per completed lifecycle
-stage.
+stage. When run commits in a stage carry a `DSH-Binding: datalad-cli/duct@` line, also report
+`compute_usage` (peak RSS, CPU time, and compute wall-clock per run commit, read from committed
+`*_info.json` and `*_usage.jsonl` — or legacy `*_usage.json` — under `.duct/logs/`) **beside**
+agent cost, never summed into agent wall-clock. A stage whose runs carry no duct binding reports
+`compute_usage` as unmeasured, not as zero.
 
 **Control.** Harness-off, matched on task and model.
 

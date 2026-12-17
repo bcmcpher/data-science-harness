@@ -51,8 +51,8 @@ CHECK_SCRIPT_DIRS = ("tests", "schemas")
 # main thread and deliberately absent. A new toolbox plugin adds its binary here.
 PERIPHERAL_BINARIES = {
     "nipoppy", "bids-validator", "apptainer", "singularity", "docker", "podman", "heudiconv",
-    "dcm2bids", "pydeface", "bagel", "pynidm", "reproschema", "myst", "repo2data", "pyinfra",
-    "osf", "zenodo", "curl", "neurodocker",
+    "dcm2niix", "dcm2bids", "pydeface", "bagel", "pynidm", "reproschema", "myst", "repo2data",
+    "pyinfra", "osf", "zenodo", "curl", "neurodocker", "duct", "con-duct",
 }
 _INLINE_CODE = re.compile(r"`([^`\n]+)`")
 

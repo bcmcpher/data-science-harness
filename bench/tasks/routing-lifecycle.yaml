@@ -112,7 +112,7 @@ tasks:
   - id: curate-raw
     prompt: I have a folder of DICOMs from the scanner. Get them into the standard layout.
     expected_skill: curate/raw-to-bids
-    expected_delegates_to: [nipoppy]
+    expected_delegates_to: [nipoppy, heudiconv]
 
   - id: curate-merge
     prompt: >

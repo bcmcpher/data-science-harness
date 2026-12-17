@@ -47,7 +47,11 @@ rebuilt-from-spec environment (Portability + Ephemerality). DataLad is native, s
    `unresolved` — a vendored image whose tag could not be resolved to a digest, or a manifest that
    is not pinned — the comparison can still run, and what it produces is not rebuildable. Say so in
    the report instead of letting a green run imply otherwise.
-4. **Run it yourself**, with exactly one `-m` carrying the doer's `binding`:
+4. **Run it yourself**, with exactly one `-m` carrying the doer's `binding`. When the environment's
+   pinned manifest provides resource telemetry (duct) — and the container is not already wrapped on
+   the host — capture resource usage following the `datalad` skill's container-run reference and
+   include duct's `DSH-Binding` line alongside the container's; when it does not, run unwrapped and
+   report that usage was not captured:
    ```bash
    datalad containers-run -n <name> \
      -m "$(printf '<command> — cmp/<slug>\n\nDSH-Op: run-comparison\nDSH-Stage: analyze\nDSH-Binding: <binding>')" \
@@ -63,8 +67,9 @@ rebuilt-from-spec environment (Portability + Ephemerality). DataLad is native, s
    ```bash
    datalad save -m "$(printf 'run-comparison: cmp/<slug> resolves prereg-<slug>\n\nDSH-Op: run-comparison\nDSH-Stage: analyze\nDSH-Obligation: prereg-<slug> resolved')" project.yaml
    ```
-7. **Report** — commit(s), outputs, any deviation from a frozen spec, and that the run is
-   replayable via `datalad rerun`.
+7. **Report** — commit(s), outputs, the resource telemetry log directory when one was written (or
+   that usage was not captured), any deviation from a frozen spec, and that the run is replayable
+   via `datalad rerun`.
 
 ## Constraints
 - Always run through `datalad containers-run` so the environment is captured — do not fall back to

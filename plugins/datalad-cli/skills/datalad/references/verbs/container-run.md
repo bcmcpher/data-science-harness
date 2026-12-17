@@ -55,6 +55,22 @@ registration or container-run step.
    - **`-o` (outputs)**: files or glob patterns the command writes (required if outputs exist)
    - **`-m` (message)**: a meaningful description of what this run does (required)
 
+5b. **Resource telemetry (`duct`)** — for `datalad containers-run`, the command string runs *inside*
+   the container, so wrap only when the image itself provides `duct` (its pinned manifest lists
+   `con-duct`) and the user has not declined telemetry:
+   - **Image provides `duct`** (and the registered container is not already wrapped on the host by
+     ReproNim's `singularity_cmd` with `REPRONIM_USE_DUCT` set — never double-wrap):
+     1. Ensure `.duct/.gitattributes` exists and is saved before the run (same rule as `run.md`:
+        `*_usage.jsonl`, `*_usage.json`, `*_info.json` in git; `*_stdout`, `*_stderr` annexed).
+     2. Wrap the in-container command with doubled braces:
+        `duct -p .duct/logs/<op>/{{datetime}}-{{pid}}_ <command>` (`<op>` = `DSH-Op` or `adhoc`),
+        without `--clobber`.
+     3. Add `-o .duct/logs/<op>` to the run outputs.
+     4. Add `DSH-Binding: datalad-cli/duct@<pinned version>` from the image's pinned manifest to the
+        commit's `-m` paragraph.
+   - **Image does not provide `duct`**: run unwrapped and state in the report that resource usage
+     was not captured.
+
 6. **Construct and show the full command** — build the complete invocation and display
    it before executing:
    ```

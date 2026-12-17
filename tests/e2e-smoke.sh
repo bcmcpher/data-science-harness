@@ -1289,6 +1289,144 @@ PY
   assert_grep "the rejection names the mistyped field" "minValue" "$WORKDIR/rs-bad.log"
 fi
 
+# --- con-duct: resource telemetry inside datalad run + datalad rerun (duct-run-telemetry; tested
+# against con-duct 0.22.0). JSON logs stay in git; captured stdout/stderr are annexed; doubled
+# braces let `datalad rerun` write a second, distinct log set.
+if tool_env_ready con-duct duct; then
+  DUCTDS="$WORKDIR/duct-ds"
+  rm -rf "$DUCTDS"
+  step "create scratch dataset for duct e2e" datalad -f disabled create -c text2git "$DUCTDS"
+  mkdir -p "$DUCTDS/.duct"
+  cat > "$DUCTDS/.duct/.gitattributes" <<'EOF'
+logs/**/*_usage.jsonl annex.largefiles=nothing
+logs/**/*_usage.json  annex.largefiles=nothing
+logs/**/*_info.json   annex.largefiles=nothing
+logs/**/*_stdout      annex.largefiles=anything
+logs/**/*_stderr      annex.largefiles=anything
+EOF
+  step "save .duct/.gitattributes" datalad -C "$DUCTDS" -f disabled save -m "configure duct log storage rules" .duct/.gitattributes
+  DUCT_VER=$(tool_env con-duct duct --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+[0-9A-Za-z.+-]*' | tail -n1)
+  assert "duct reports a version" '[ -n "$DUCT_VER" ]'
+  DUCT_RC=$(rc_of tool_env con-duct datalad -C "$DUCTDS" -f disabled run \
+    -m "$(dsh e2e analyze 'duct-wrapped run' "DSH-Binding: datalad-cli/duct@${DUCT_VER}")" \
+    -o out.txt -o .duct/logs/e2e \
+    "duct -p .duct/logs/e2e/{{datetime}}-{{pid}}_ bash -c 'echo hello-duct; echo payload > out.txt'")
+  assert "duct-wrapped datalad run exits 0" "[ $DUCT_RC -eq 0 ]"
+  DUCT_USAGE=$(ls "$DUCTDS"/.duct/logs/e2e/*_usage.jsonl 2>/dev/null | head -n1 || true)
+  DUCT_INFO=$(ls "$DUCTDS"/.duct/logs/e2e/*_info.json 2>/dev/null | head -n1 || true)
+  DUCT_STDOUT=$(ls "$DUCTDS"/.duct/logs/e2e/*_stdout 2>/dev/null | head -n1 || true)
+  assert "duct wrote a *_usage.jsonl file" '[ -n "$DUCT_USAGE" ]'
+  assert "duct wrote a *_info.json file" '[ -n "$DUCT_INFO" ]'
+  assert "duct wrote a *_stdout file" '[ -n "$DUCT_STDOUT" ]'
+  assert "usage.jsonl is tracked in git (not annexed)" '[ -n "$DUCT_USAGE" ] && [ ! -L "$DUCT_USAGE" ] && git -C "$DUCTDS" ls-files --error-unmatch "${DUCT_USAGE#"$DUCTDS/"}" >/dev/null 2>&1'
+  assert "info.json is tracked in git (not annexed)" '[ -n "$DUCT_INFO" ] && [ ! -L "$DUCT_INFO" ] && git -C "$DUCTDS" ls-files --error-unmatch "${DUCT_INFO#"$DUCTDS/"}" >/dev/null 2>&1'
+  assert "stdout is annexed" '[ -n "$DUCT_STDOUT" ] && git -C "$DUCTDS" annex lookupkey "${DUCT_STDOUT#"$DUCTDS/"}" >/dev/null 2>&1'
+  DUCT_MSG=$(git -C "$DUCTDS" log -1 --format=%B)
+  assert "run record lists .duct/logs/e2e as an output" 'printf "%s" "$DUCT_MSG" | grep -q "\.duct/logs/e2e"'
+  assert "commit carries DSH-Binding: datalad-cli/duct@<version>" 'printf "%s" "$DUCT_MSG" | grep -q "DSH-Binding: datalad-cli/duct@${DUCT_VER}"'
+  DUCT_BEFORE=$(ls "$DUCTDS"/.duct/logs/e2e/*_info.json 2>/dev/null | wc -l)
+  sleep 1
+  DUCT_RERUN_RC=$(rc_of tool_env con-duct datalad -C "$DUCTDS" -f disabled rerun HEAD)
+  assert "datalad rerun of duct-wrapped commit exits 0" "[ $DUCT_RERUN_RC -eq 0 ]"
+  DUCT_AFTER=$(ls "$DUCTDS"/.duct/logs/e2e/*_info.json 2>/dev/null | wc -l)
+  assert "datalad rerun wrote a second distinct duct log set" '[ "$DUCT_AFTER" -gt "$DUCT_BEFORE" ]'
+fi
+
+# --- heudiconv: two-pass inspection + ReproIn conversion under datalad run (repronim-heudiconv;
+# tested against heudiconv 1.5.1 + dcm2niix 1.0.20240202). Runs on DSH_DICOM_DIR or, with
+# DSH_NET=1, downloads two ReproIn phantom DICOMs (~296 KB) from nipy/heudiconv v1.5.1.
+HC_CHECK="$REPO/plugins/heudiconv-cli/scripts/check-heudiconv.sh"
+if tool_env_ready heudiconv heudiconv; then
+  if ! command -v dcm2niix >/dev/null 2>&1; then
+    skip "heudiconv live — dcm2niix not on PATH"
+  elif [ -z "${DSH_DICOM_DIR:-}" ] && [ "${DSH_NET:-}" != 1 ]; then
+    skip "heudiconv live — set DSH_DICOM_DIR=<dir> or DSH_NET=1"
+  else
+    HCRC=$(rc_of tool_env heudiconv bash "$HC_CHECK")
+    assert "check-heudiconv sees heudiconv and dcm2niix" "[ $HCRC -eq 0 ]"
+    HC_VER=$({ tool_env heudiconv heudiconv --version 2>/dev/null || true; } | grep -oE '[0-9]+\.[0-9]+[0-9A-Za-z.+-]*' | tail -n1)
+    DCM_VER=$({ dcm2niix -v 2>&1 || true; } | grep -oE 'v?[0-9]+\.[0-9]+\.[0-9A-Za-z.-]*' | tail -n1)
+    DCM_VER=${DCM_VER#v}
+    HCDS="$WORKDIR/heudiconv-ds"
+    HCSCRATCH="$WORKDIR/heudiconv-pass1"
+    rm -rf "$HCDS" "$HCSCRATCH"
+    mkdir -p "$HCSCRATCH"
+    step "create scratch dataset for heudiconv e2e" datalad -f disabled create -c text2git "$HCDS"
+    mkdir -p "$HCDS/inputs/dicom"
+    if [ -n "${DSH_DICOM_DIR:-}" ]; then
+      cp -r "$DSH_DICOM_DIR"/. "$HCDS/inputs/dicom/"
+      step "save local DICOM fixtures" datalad -C "$HCDS" -f disabled save -m "add local DICOM fixtures" inputs/dicom
+      HC_MODE=local
+    else
+      step "download ReproIn scout DICOM" datalad -C "$HCDS" -f disabled download-url \
+        -m "fetch ReproIn phantom scout DICOM (heudiconv v1.5.1)" \
+        -O inputs/dicom/0001.dcm \
+        "https://raw.githubusercontent.com/nipy/heudiconv/v1.5.1/heudiconv/tests/data/01-anat-scout/0001.dcm"
+      step "download ReproIn fmap DICOM" datalad -C "$HCDS" -f disabled download-url \
+        -m "fetch ReproIn phantom fmap DICOM (heudiconv v1.5.1)" \
+        -O inputs/dicom/fmap.dcm \
+        "https://raw.githubusercontent.com/nipy/heudiconv/v1.5.1/heudiconv/tests/data/01-fmap_acq-3mm/1.3.12.2.1107.5.2.43.66112.2016101409263663466202201.dcm"
+      HC_MODE=reproin
+    fi
+    # Pre-existing dataset_description.json should survive (no --overwrite)
+    printf '{"Name":"heudiconv-e2e","BIDSVersion":"1.9.0"}\n' > "$HCDS/dataset_description.json"
+    printf '.heudiconv/** annex.largefiles=anything\n' >> "$HCDS/.gitattributes"
+    step "save dataset_description.json and .heudiconv annex rule" datalad -C "$HCDS" -f disabled save \
+      -m "prepare BIDS header and annex .heudiconv/" dataset_description.json .gitattributes
+    HC_STATUS_BEFORE=$(git -C "$HCDS" status --porcelain)
+    # Pass 1 into scratch outside dataset
+    if [ "$HC_MODE" = reproin ]; then
+      HCP1_RC=$(rc_of tool_env heudiconv timeout $LT heudiconv --files "$HCDS/inputs/dicom" \
+        -s phantom1sid1 -ss localizer -f convertall -c none -o "$HCSCRATCH")
+    else
+      HCP1_RC=$(rc_of tool_env heudiconv timeout $LT heudiconv --files "$HCDS/inputs/dicom" \
+        -s 01 -f convertall -c none -o "$HCSCRATCH")
+    fi
+    assert "heudiconv first pass (-c none) exits 0" "[ $HCP1_RC -eq 0 ]"
+    HC_INFO=$(find "$HCSCRATCH/.heudiconv" -name 'dicominfo*.tsv' 2>/dev/null | head -n1 || true)
+    assert "first pass wrote a dicominfo table in scratch" '[ -s "$HC_INFO" ]'
+    assert "first pass left the dataset tree unchanged" '[ "$(git -C "$HCDS" status --porcelain)" = "$HC_STATUS_BEFORE" ]'
+    if [ "$HC_MODE" = reproin ]; then
+      assert_grep "dicominfo lists anat-scout series" "anat-scout" "$HC_INFO"
+      assert_grep "dicominfo lists fmap_acq-3mm series" "fmap_acq-3mm" "$HC_INFO"
+      # ReproIn check passes on the phantom table and fails when one protocol name is altered
+      reproin_check() {
+        python3 - "$1" <<'PY'
+import csv, re, sys
+pat = re.compile(r'^(?:[^:]+:)?(?:WIP )?(?:anat|func|fmap|dwi)(?:-[A-Za-z0-9]+|_[a-z]+-[A-Za-z0-9]+)')
+with open(sys.argv[1], newline='') as fh:
+    rows = [r for r in csv.DictReader(fh, delimiter='\t') if r.get('is_derived') != 'True']
+sys.exit(0 if rows and all(pat.match(r.get('protocol_name', '')) for r in rows) else 1)
+PY
+      }
+      assert "ReproIn check passes on phantom dicominfo" 'reproin_check "$HC_INFO"'
+      sed 's/fmap_acq-3mm/t1_mprage_sag/g' "$HC_INFO" > "$WORKDIR/dicominfo-altered.tsv"
+      assert "ReproIn check fails when one protocol name is non-ReproIn" '! reproin_check "$WORKDIR/dicominfo-altered.tsv"'
+      HCP2_RC=$(rc_of tool_env heudiconv datalad -C "$HCDS" -f disabled run \
+        -m "$(dsh raw-to-bids curate 'convert phantom DICOMs with ReproIn' "DSH-Binding: heudiconv/heudiconv@${HC_VER}" "DSH-Binding: heudiconv/dcm2niix@${DCM_VER}")" \
+        -i inputs/dicom -o sub-phantom1sid1 -o .heudiconv -o sourcedata -o dataset_description.json -o participants.tsv -o participants.json -o CHANGES -o README -o scans.json -o .bidsignore \
+        "heudiconv --files inputs/dicom -f reproin -c dcm2niix -b -l '' -o .")
+      assert "heudiconv second pass under datalad run exits 0" "[ $HCP2_RC -eq 0 ]"
+      assert "second pass wrote NIfTI under sub-phantom1sid1/" 'find "$HCDS/sub-phantom1sid1" -name "*.nii.gz" | grep -q .'
+      assert "second pass wrote JSON sidecar under sub-phantom1sid1/" 'find "$HCDS/sub-phantom1sid1" -name "*.json" | grep -q .'
+      assert "second pass wrote scout tarball under sourcedata/" 'find "$HCDS/sourcedata" -name "*scout*.dicom.tgz" | grep -q .'
+      HC_ANN=$(find "$HCDS/.heudiconv" -name 'dicominfo*.tsv' 2>/dev/null | head -n1 || true)
+      assert ".heudiconv/ dicominfo is annexed" '[ -n "$HC_ANN" ] && git -C "$HCDS" annex lookupkey "${HC_ANN#"$HCDS/"}" >/dev/null 2>&1'
+      assert_grep "pre-existing dataset_description.json survived" '"heudiconv-e2e"' "$HCDS/dataset_description.json"
+      HC_MSG=$(git -C "$HCDS" log -1 --format=%B)
+      assert "run record lists inputs/dicom and outputs" 'printf "%s" "$HC_MSG" | grep -q "inputs/dicom" && printf "%s" "$HC_MSG" | grep -q "sub-phantom1sid1"'
+      assert "commit carries both heudiconv and dcm2niix DSH-Binding lines" 'printf "%s" "$HC_MSG" | grep -q "DSH-Binding: heudiconv/heudiconv@${HC_VER}" && printf "%s" "$HC_MSG" | grep -q "DSH-Binding: heudiconv/dcm2niix@${DCM_VER}"'
+    else
+      HCP2_RC=$(rc_of tool_env heudiconv datalad -C "$HCDS" -f disabled run \
+        -m "$(dsh raw-to-bids curate 'convert local DICOMs with HeuDiConv' "DSH-Binding: heudiconv/heudiconv@${HC_VER}" "DSH-Binding: heudiconv/dcm2niix@${DCM_VER}")" \
+        -i inputs/dicom -o sub-01 -o .heudiconv -o dataset_description.json -o participants.tsv -o participants.json -o CHANGES -o README -o .bidsignore \
+        "heudiconv --files inputs/dicom -s 01 -f convertall -c dcm2niix -b -l '' -o .")
+      assert "heudiconv local conversion under datalad run exits 0" "[ $HCP2_RC -eq 0 ]"
+      assert "local conversion produced a sub-* NIfTI" 'find "$HCDS" -path "*/sub-*/*.nii.gz" | grep -q .'
+    fi
+  fi
+fi
+
 # =========================================================== summary
 echo; echo "==================================================="
 echo "e2e-smoke: $PASS passed, $FAIL failed"

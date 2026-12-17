@@ -2,7 +2,7 @@
 
 A community-driven, harness-agnostic collection of AI assistant configurations for academic data science work — skills, agents, commands, hooks, MCP configs, and planning templates. The content is harness-neutral Markdown; `bin/install.sh` installs to **Claude Code and OpenCode today**, and Cursor, GitHub Copilot, Windsurf and Gemini CLI are the harnesses the format is designed to reach next (see [Install](#install)).
 
-> **Status:** both planes are built — 37 planner skills over 21 plugins / 61 skills / 8 agents, specified by 22 specs in [`openspec/specs/`](openspec/specs). **Every capability now has a toolbox.** What that does not mean: **most paths have never been run against their real tool** — deposits, document builds, fetches and bundle emission are each gated, the gates are tested, and what sits behind them is not. The exception among deposits is Zenodo, whose deposit, relate and new-version path has run against the Zenodo sandbox (production Zenodo, OSF and DataCite have not). Read that narrowly: it is a claim about deposits, document builds, fetches and bundle emission. `datalad` is a hard precondition of the e2e suite and is exercised against the real tool unconditionally, and six other capabilities have real-tool paths behind gates. What is distinctive about `containers` is that its whole Docker → OCI → `.sif` path was run end to end here — and, ironically, that it is the one real path CI cannot run, because apptainer is deliberately not installed there. The [evaluation protocol](docs/evaluation.md) is specified but **unrun**. No number in this repository comes from a measurement. [**Why this exists**](docs/motivation.md) states what is built, what is specified, and what is a gap.
+> **Status:** both planes are built — 37 planner skills over 23 plugins / 64 skills / 9 agents, specified by 23 specs in [`openspec/specs/`](openspec/specs). **Every capability now has a toolbox.** Locked per-tool test environments ([`bin/test-envs`](bin/test-envs)) now exercise real `datalad`, `containers` (Docker → OCI → `.sif`, Neurodocker, ReproNim/containers), `nipoppy`, `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits (`DSH_ZENODO_SANDBOX_TOKEN`). What remains unexercised live: production Zenodo, OSF and DataCite deposits, Jupyter Book, `repo2data`, MCP bundle execution, SNOMED lookup, `liab` apply — and, above all, **agent-level evaluation** (the e2e suite runs the commands skills prescribe, not an LLM driving them). The [evaluation protocol](docs/evaluation.md) is specified and **unrun**. No number in this repository comes from a measurement. [**Why this exists**](docs/motivation.md) states what is built, what is specified, and what is a gap.
 
 ---
 
@@ -202,7 +202,7 @@ agent's model rather than failing to load.
 
 ## Plugins
 
-**21 plugins**, split across the two planes: 15 **capability** plugins wrap the technical tools, and
+**23 plugins**, split across the two planes: 17 **capability** plugins wrap the technical tools, and
 6 **workflow** plugins encode the research process and call down into them.
 
 Tables below separate what is **built** from what is **planned**. Planned entries are kept because
@@ -225,6 +225,8 @@ exception: it has a toolbox and no doer, because it is native to the main thread
 | `datalad-cli` | toolbox | DataLad CLI | 1 skill (`datalad`, 19 verb references), rules, hooks, `dsh-log` | T, S, M |
 | `nipoppy` | doer | Nipoppy | `nipoppy-doer` | S, T, M, A |
 | `nipoppy-cli` | toolbox | Nipoppy CLI | 4 skills, one per command class | S, T, M, A |
+| `heudiconv` | doer | HeuDiConv / ReproIn | `heudiconv-doer` | S, T, A, M |
+| `heudiconv-cli` | toolbox | HeuDiConv + dcm2niix | 3 skills, one per pass, + offline tool check | S, T, A, M |
 | `bids` | doer | bids-validator | `bids-doer` | S, M |
 | `bids-cli` | toolbox | `@bids/validator` / legacy `bids-validator` | 1 skill + offline validator-presence check | S, M |
 | `containers` | doer | Docker / Podman / Apptainer | `containers-doer` | P, E |
@@ -242,8 +244,8 @@ Every capability plugin that had an OpenSpec change has now shipped, so there is
 table here any more, and `openspec/changes/` is empty. What is still open is not depth inside these
 plugins but **execution**: the paths below the gates, described after the table.
 
-The capability plane is the uneven half of the harness. `datalad` has 19 toolbox skills; `annotate`,
-`nipoppy` and `compendium` have 4 each; `archive` has 3; `liab` has 2; `bids` has 1. **`containers`
+The capability plane is the uneven half of the harness. `datalad` has 19 verb references; `annotate`,
+`nipoppy` and `compendium` have 4 skills each; `archive` and `heudiconv` have 3 each; `liab` has 2; `bids` has 1. **`containers`
 has 5, one per job.** `containers` was the last capability without a toolbox; `add-containers-toolbox`
 built one and reframed the capability around the path people actually use — author a Dockerfile from
 the project's pinned manifest, build it with Docker or Podman, convert it to a `.sif` for a cluster.
@@ -253,14 +255,7 @@ ready-built image before anything is built.
 It holds two pins that look like pedantry and are not: an unpinned manifest and a mutable image tag
 both produce containers that run, produce numbers, and do not rebuild.
 
-Unevenness in skill *count* is no longer the main gap, though. The sharper one is that **most of
-these paths have never run live.** The archive skills were written against the real OSF, Zenodo and
-DataCite APIs. Only the Zenodo path has run, against sandbox.zenodo.org: deposit, publish, relate and
-new version ([last run](docs/testing/archive-sandbox.md#last-run)). Production Zenodo, OSF and
-DataCite have taken no deposit through them. The same holds for MyST and Jupyter Book
-builds, `repo2data` fetches, MCP bundle emission, and every annotate backend: each is gated, each
-gate is tested, and what sits behind the gate is not. A green test suite here is evidence about the
-gates, not about the tools.
+Unevenness in skill *count* is no longer the main gap, though. The sharper one is the gap between **tool-level** and **agent-level** verification. Locked per-tool test environments (`bin/test-envs`) now exercise real `datalad`, `containers` (including Neurodocker and ReproNim/containers), `nipoppy`, `heudiconv` + `dcm2niix`, `con-duct`, `pynidm`, `bagel`, `reproschema`, `myst`, `pyinfra --dry`, and Zenodo sandbox deposits ([last run](docs/testing/archive-sandbox.md#last-run)). Production Zenodo, OSF and DataCite have taken no deposit through them, Jupyter Book, `repo2data`, MCP bundle execution and `liab` apply remain unexercised live, and the e2e suite runs the commands skills prescribe rather than an agent driving them.
 
 Capability plugins are deliberately thin: they hold tool mechanics and the STAMPED primitives,
 nothing about *why* or *when* you run them.
@@ -301,7 +296,7 @@ nothing about *why* or *when* you run them.
 - `coordinator` — a read-only orientation **agent**, not a skill: it reports where a project stands so a fresh session can get oriented without reconstructing state by hand
 
 **`curate`** — Get raw data into a standardized, annotated form.
-- `raw-to-bids` — convert raw acquisitions into BIDS (via the `nipoppy` doer), then validate (via the `bids` doer)
+- `raw-to-bids` — convert raw acquisitions into BIDS (via the `nipoppy` doer for nipoppy datasets or the `heudiconv` doer for YODA/non-nipoppy datasets), then validate (via the `bids` doer)
 - `annotate` — enrich metadata so the dataset is self-describing: `dataset_description.json`, a `participants.json` data dictionary, BIDS sidecars, and optionally controlled terms via the `annotate` doer (Neurobagel today; NIDM, ReproSchema and SNOMED report unavailable)
 - `deidentify` — remove PHI as a recorded, provenanced step rather than an untracked fixup: one `datalad run` per category, with what was deliberately kept and a required residual-risk statement in the ledger. Selecting and running the tools stays 🔧 do-it-yourself
 - `merge-data` — combine tabular phenotypic/clinical sources as a provenanced run, with the join key supplied rather than inferred and the row/column arithmetic reported. A wrong join does not fail, it produces a table
@@ -393,27 +388,18 @@ contributors:
 # There is no activity log here. What happened, when and why is recorded in the commit that did
 # it, as DSH-* lines:  DSH-Op: propose-comparison / DSH-Stage: analyze / DSH-Product: main-paper
 # Read it back with plugins/datalad-cli/scripts/dsh-log.sh (--legacy adds an older ledger's log:).
-
-  - { ts: 2026-07-10T15:40:00Z, op: run-comparison, stage: analyze,
-      note: "container-run stats.py; recorded commit a1b2c3d; outputs derivatives/cmp-group-diff-y/",
-      branch: cmp/group-diff-y }
-
-  - { ts: 2026-07-10T16:00:00Z, op: checkpoint, stage: analyze,
-      note: "datalad save end-of-session; decision log updated", branch: cmp/group-diff-y }
-
-  - { ts: 2026-07-10T16:30:00Z, op: manage-product, stage: analyze,
-      note: "grouped cmp/group-diff-y into product main-paper", branch: main }
 ```
 
 **The schema is strict and small on purpose.** `additionalProperties: false` everywhere, so a typo
-is an error rather than a silently ignored key, and it accepts exactly five top-level sections:
-`project`, `products`, `obligations`, `contributors`, `log`. The richer shape this README used to
+is an error rather than a silently ignored key, and it accepts exactly four active top-level
+sections (`project`, `products`, `obligations`, `contributors`) plus the optional legacy `log`
+field kept for backward compatibility. The richer shape this README used to
 show — `study`, `funding`, `ethics`, `agreements`, `dmp`, `registration`, `people`, `milestones`,
 `comparisons`, `infrastructure` — is **design intent, not the current schema**; a ledger written that
 way fails validation. The schema grows one section at a time, in the same change that introduces the
 skill which writes to it.
 
-The ledger ships with a JSON Schema (`schemas/project.schema.json`) so editors and CI can validate it; `schemas/validate-ledger.py` is the checker. Only `project` and `log` are required, the rest are additive — a project that only needs milestones and people can ignore the rest. **Confirmatory comparisons are the only ones that enter the ledger** (mirrored into `obligations:` as work "to be completed"); exploratory quick queries stay branch-only until promoted into a product.
+The ledger ships with a JSON Schema (`schemas/project.schema.json`) so editors and CI can validate it; `schemas/validate-ledger.py` is the checker. Only `project` is required, the rest are additive — a project that only needs milestones and people can ignore the rest. **Confirmatory comparisons are the only ones that enter the ledger** (mirrored into `obligations:` as work "to be completed"); exploratory quick queries stay branch-only until promoted into a product.
 
 ---
 
@@ -948,15 +934,14 @@ calls a spec folder a "capability", which is *not* this repository's "capability
 
 **Where the harness stands.** Both planes are built. The workflow plane is 37 planner skills across
 six plugins, each naming concrete ledger fields, `DSH-*` commit lines, and delegations; the
-capability plane is seven doers, each paired 1:1 with a `*-cli` toolbox, plus the `datalad-cli`
+capability plane is eight doers, each paired 1:1 with a `*-cli` toolbox, plus the `datalad-cli`
 toolbox the main thread uses natively. Depth across those toolboxes is still uneven by design rather
 than by omission — `datalad` has 19 verb references because a provenance chain has that many
 distinct operations, while `bids` has 1 skill because validation is one operation.
 
-What is *not* closed is execution. `openspec/changes/` is empty because the structure is finished,
-not because the work is: most capability paths are gated, the gates are tested, and the tools behind
-them have never run here. That is the subject of the next phase, and it is stated honestly at the
-top of this file rather than tracked as an open change.
+What is *not* closed is agent-level evaluation. Per-tool test environments (`bin/test-envs`) now
+exercise most capability tools directly, and `openspec/changes/` tracks upcoming work; running the
+evaluation protocol through `wikiskill` is the next phase, stated honestly at the top of this file.
 
 ## Evaluating the harness
 

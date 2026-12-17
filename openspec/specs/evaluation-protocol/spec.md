@@ -148,3 +148,22 @@ checked against the repository MUST NOT be added to a fixture.
 - **THEN** the affected task is updated in the same change and the external consumer needs no
   coordination, because it reads the fixture as it stands
 
+### Requirement: Committed duct logs are a compute-cost input to the cost probe
+
+The cost probe MUST report a `compute_usage` metric — peak memory, CPU time and wall-clock per run
+commit in a lifecycle stage — read from duct logs committed by provenanced runs (`*_info.json` and
+`*_usage.jsonl` under `.duct/logs/`) when present, beside agent cost, and MUST NOT sum it into
+agent `wall_clock`. A stage whose run commits carry no duct binding MUST report `compute_usage` as
+unmeasured, not as zero.
+
+#### Scenario: A stage with measured runs
+
+- **WHEN** the cost probe reports a Process stage whose run commits carry duct bindings
+- **THEN** it reports compute usage per run from the committed logs, next to and separate from the
+  stage's token cost and agent wall-clock
+
+#### Scenario: A stage without telemetry
+
+- **WHEN** a stage's run commits carry no duct binding
+- **THEN** `compute_usage` for that stage is reported as unmeasured
+

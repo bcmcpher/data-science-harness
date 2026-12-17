@@ -14,9 +14,7 @@ Its recurring problem is that the wrong answer here is a number, and a number is
 wrong. So `plan-analysis` states assumptions without asserting them and reports no statistic,
 `scaffold-analysis` raises where the model goes rather than returning a plausible value, `plot`
 draws only what an output file contains, and `gen-report` reports a missing result as missing.
-
 ## Requirements
-
 ### Requirement: A comparison is a branch plus a record, not a pipeline stage
 
 `analyze/propose-comparison` MUST capture what is being compared and why, its inputs and expected
@@ -206,3 +204,23 @@ significant, robust, replicated or publication-ready.
 - **WHEN** an output file was produced by hand rather than by a recorded run
 - **THEN** the report says so, because an output without provenance is a different claim from one
   with it
+
+### Requirement: Comparison runs capture resource usage when the image provides duct
+
+`analyze/run-comparison` SHALL ask, in words, for the containerized run to capture resource usage
+when the comparison's environment provides duct, following the `datalad` skill's container-run
+reference. When the environment's pinned manifest does not list `con-duct`, the run SHALL proceed
+unmeasured and the report SHALL say so. The skill SHALL NOT quote a duct command line.
+
+#### Scenario: The environment pins con-duct
+
+- **WHEN** the environment's manifest pins `con-duct` and a comparison is run
+- **THEN** the run commit contains the run's duct logs and a `DSH-Binding:
+  datalad-cli/duct@<pinned version>` line
+
+#### Scenario: The environment lacks duct
+
+- **WHEN** the environment's manifest does not list `con-duct`
+- **THEN** the comparison runs as before, and the report states that resource usage was not
+  captured
+

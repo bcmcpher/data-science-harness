@@ -1,0 +1,23 @@
+version = 1
+revision = 3
+requires-python = ">=3.10"
+
+[[package]]
+name = "con-duct"
+version = "0.22.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ba/bd/7265fc2404ab7d0204d779a29280be486037c832d858b9ce83854a4725e2/con_duct-0.22.0.tar.gz", hash = "sha256:6762fff98ddab55dc18c8f89a6fce7f6b98571e90f1b60412a71c82b0a2b43d7", size = 92619, upload-time = "2026-08-24T16:42:55.228Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/53/69/d51c309a838923e197b81573a0f98cdf2afa8490f35cae5b4ed34927b46d/con_duct-0.22.0-py3-none-any.whl", hash = "sha256:6f44116e0a011efefd33c3287c1ddaa3346890304686c779f415ef33a464503e", size = 43397, upload-time = "2026-08-24T16:42:54.171Z" },
+]
+
+[[package]]
+name = "dsh-test-env-con-duct"
+version = "0.0.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "con-duct" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "con-duct", specifier = "==0.22.0" }]

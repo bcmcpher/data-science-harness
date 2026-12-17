@@ -6,12 +6,13 @@ Skills are named as `plugin/skill`. **Workflow-plane** plugins (`govern`, `proje
 
 > **This walkthrough describes the intended workflow, not a fully built one.** A skill marked
 > ***(planned)*** does not exist on disk — it is design intent. The authoritative list of what *does*
-> exist is [`openspec/specs/`](../openspec/specs); `openspec/changes/` is empty, because the
-> structure is finished. Everything unmarked here is real and installable today.
+> exist is [`openspec/specs/`](../openspec/specs); [`openspec/changes/`](../openspec/changes) tracks
+> upcoming work. Everything unmarked here is real and installable today.
 >
-> **Built is not exercised.** Most capability paths are gated, the gates are tested, and the tools
-> behind them have not been run here — see the Status note in [the README](../README.md). The ⚠️
-> callouts below name the gaps that matter most in practice.
+> **Tool-tested is not agent-evaluated.** Locked per-tool test environments (`bin/test-envs`) now
+> exercise most capability CLIs directly, while production archives and agent-level evaluation remain
+> unrun — see the Status note in [the README](../README.md). The ⚠️ callouts below name the workflow
+> scaffolding gaps that matter most in practice.
 
 Two kinds of callout are interleaved with the configuration steps:
 
@@ -77,7 +78,7 @@ Set up the administrative and scientific *plan* before touching data.
 
 Get raw data into a standardized, annotated form. The `curate` workflow orchestrates the `nipoppy`, `bids`, and `annotate` capabilities.
 
-1. **`curate/raw-to-bids`** *(→ the `nipoppy` or `bids` doer)* — convert raw acquisitions into BIDS layout. If you've adopted **Nipoppy** as your primary tool, this is one command in a framework whose config files also drive Stages 3 and 5.
+1. **`curate/raw-to-bids`** *(→ the `nipoppy` or `heudiconv` doer)* — convert raw acquisitions into BIDS layout. If you've adopted **Nipoppy** as your primary tool, this is one command in a framework whose config files also drive Stages 3 and 5; for a plain YODA dataset without Nipoppy, it routes to the **HeuDiConv** doer (two-pass inspection, automatic ReproIn detection or versioned custom heuristic scaffold under `code/heuristics/`).
 2. …then validate *(→ the `bids` doer)* — confirm the dataset is BIDS-compliant.
 3. **`curate/merge-data`** — combine tabular phenotypic/clinical sources as a provenanced run, on a join key you supply, with rows in / rows out / keys dropped per side in the report. A wrong join does not fail, it produces a table, so the arithmetic is the output that matters.
 4. **`curate/gen-data-dict`** — generate a data dictionary for the tabular data. The skeleton comes from the data; the meanings come from you or the `annotate` doer. An undescribed column gets no entry and is named in the report, because a description that restates the column name hides the gap.

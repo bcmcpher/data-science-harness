@@ -1,0 +1,19 @@
+# Live tool test environment: con-duct (duct).
+#
+# SCOPE: installs the real `con-duct` so tests/e2e-smoke.sh can run the telemetry wrap its datalad
+# run reference teaches against the tool itself. It is not a check dependency (see the root
+# pyproject.toml) and not a harness dependency: a user installing plugins needs none of this.
+#
+#   bin/test-envs sync con-duct     # uv sync --locked --project tests/envs/con-duct
+#
+# The `==` pin is the version under test. A bump is `uv lock --project tests/envs/con-duct
+# --upgrade-package con-duct` together with an edit to the pin.
+
+[project]
+name = "dsh-test-env-con-duct"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = ["con-duct==0.22.0"]
+
+[tool.uv]
+package = false

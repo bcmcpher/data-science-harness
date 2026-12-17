@@ -2,11 +2,11 @@
 
 ### Requirement: Committed duct logs are a compute-cost input to the cost probe
 
-The cost probe MAY read duct logs committed by provenanced runs (`*_info.json` and
-`*_usage.jsonl` under `.duct/logs/`) as a `compute_usage` metric: peak memory, CPU time and
-wall-clock per run commit in a lifecycle stage. `compute_usage` MUST be reported beside agent
-cost and MUST NOT be summed into agent `wall_clock`. A stage whose run commits carry no duct
-binding MUST report `compute_usage` as unmeasured, not as zero.
+The cost probe MUST report a `compute_usage` metric — peak memory, CPU time and wall-clock per run
+commit in a lifecycle stage — read from duct logs committed by provenanced runs (`*_info.json` and
+`*_usage.jsonl` under `.duct/logs/`) when present, beside agent cost, and MUST NOT sum it into
+agent `wall_clock`. A stage whose run commits carry no duct binding MUST report `compute_usage` as
+unmeasured, not as zero.
 
 #### Scenario: A stage with measured runs
 

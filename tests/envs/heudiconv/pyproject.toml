@@ -1,0 +1,20 @@
+# Live tool test environment: heudiconv.
+#
+# SCOPE: installs the real `heudiconv` so tests/e2e-smoke.sh can run the two-pass commands its
+# toolbox skills teach against the tool itself. It is not a check dependency (see the root
+# pyproject.toml) and not a harness dependency: a user installing plugins needs none of this.
+#
+#   bin/test-envs sync heudiconv     # uv sync --locked --project tests/envs/heudiconv
+#
+# The `==` pin is the version under test. A bump is `uv lock --project tests/envs/heudiconv
+# --upgrade-package heudiconv` together with an edit to the pin.
+# `dcm2niix` is expected on PATH as a system binary.
+
+[project]
+name = "dsh-test-env-heudiconv"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = ["heudiconv==1.5.1"]
+
+[tool.uv]
+package = false

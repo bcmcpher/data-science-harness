@@ -51,7 +51,10 @@ the way you would run git.
    datalad status
    ```
    If dirty, route to `analyze/checkpoint` first (or have the user confirm), then continue.
-4. **Run with provenance** — run the constructed command yourself:
+4. **Run with provenance** — capture resource usage when duct is available (following the `datalad`
+   skill's run reference), adding duct's `DSH-Binding` line alongside the nipoppy doer's; do not
+   wrap a run submitted to a cluster scheduler (it would measure only the submission). Run the
+   constructed command yourself:
    ```bash
    datalad run -m "$(printf '<pipeline> <version> on <scope>\n\nDSH-Op: run-pipeline\nDSH-Stage: process\nDSH-Binding: <binding from step 2>')" \
      -i <inputs from step 2> \
@@ -69,9 +72,10 @@ the way you would run git.
    ```
    `processing_status.tsv` is a symlink to a timestamped copy in `.processing_statuses/`; save
    both, or the commit records a dangling link.
-6. **Report** — the pipeline/version/scope, the provenance commit, output derivatives, updated
-   bagel status, and that the run is replayable with `datalad rerun`. Suggest the next step
-   (IDP extraction through the nipoppy doer, or `analyze/propose-comparison`).
+6. **Report** — the pipeline/version/scope, the provenance commit, output derivatives, the resource
+   telemetry log directory when one was written (or that usage was not captured), updated bagel
+   status, and that the run is replayable with `datalad rerun`. Suggest the next step (IDP
+   extraction through the nipoppy doer, or `analyze/propose-comparison`).
 
 ## Constraints
 - Always execute the nipoppy command through `datalad run` yourself — never let a dataset-mutating

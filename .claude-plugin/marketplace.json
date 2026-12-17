@@ -4,7 +4,7 @@
     "name": "bcmcpher"
   },
   "metadata": {
-    "description": "Governance as a by-product of doing the work: a harness-agnostic set of assistant configurations for academic data science. 6 workflow-plane planner plugins (project, govern, curate, analyze, process, disseminate) run DataLad natively, as they would git, and delegate other tools to capability-plane doers (nipoppy, bids, containers, archive, annotate, compendium, liab) and their CLI toolboxes, so every computation and every administrative change runs through one DataLad provenance chain, recorded in the commit history and every research object is Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable (see docs/stamped.md). The default export is a living compendium — provenanced dataset, re-executable article, agent-callable method bundle, self-hostable deployment — cross-linked by DOI. Status: both planes are built and every capability has a toolbox; what has not happened is execution — most paths are gated, the gates are tested, and the tools behind them have not been run. The evaluation protocol is specified and unrun (see docs/motivation.md).",
+    "description": "Governance as a by-product of doing the work: a harness-agnostic set of assistant configurations for academic data science. 6 workflow-plane planner plugins (project, govern, curate, analyze, process, disseminate) run DataLad natively, as they would git, and delegate other tools to capability-plane doers (nipoppy, heudiconv, bids, containers, archive, annotate, compendium, liab) and their CLI toolboxes, so every computation and every administrative change runs through one DataLad provenance chain, recorded in the commit history and every research object is Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable (see docs/stamped.md). The default export is a living compendium — provenanced dataset, re-executable article, agent-callable method bundle, self-hostable deployment — cross-linked by DOI. Status: both planes are built and every capability has a toolbox; live per-tool test environments exercise DataLad, containers, Zenodo sandbox, Nipoppy, HeuDiConv, Neurodocker, con-duct and the annotate backends, while production archives and agent-level evaluation remain unrun (see docs/motivation.md).",
     "version": "0.1.0"
   },
   "plugins": [
@@ -26,7 +26,7 @@
     {
       "name": "curate",
       "source": "./plugins/curate",
-      "description": "Curation planner: raw-to-bids converts raw acquisitions to a BIDS layout via nipoppy with DataLad provenance; annotate and gen-data-dict enrich a dataset's metadata (dataset_description.json, participants.json data dictionary, BIDS sidecars, controlled-term mappings); merge-data joins external tabular sources on a declared key and reports what did not match rather than dropping it; deidentify makes identifier removal a provenanced run with a recorded approach and a required residual-risk statement, and refuses to present that record as a compliance determination. Advances STAMPED Self-containment + Actionability."
+      "description": "Curation planner: raw-to-bids converts raw acquisitions to a BIDS layout via nipoppy or HeuDiConv with DataLad provenance; annotate and gen-data-dict enrich a dataset's metadata (dataset_description.json, participants.json data dictionary, BIDS sidecars, controlled-term mappings); merge-data joins external tabular sources on a declared key and reports what did not match rather than dropping it; deidentify makes identifier removal a provenanced run with a recorded approach and a required residual-risk statement, and refuses to present that record as a compliance determination. Advances STAMPED Self-containment + Actionability."
     },
     {
       "name": "process",
@@ -112,6 +112,16 @@
       "name": "annotate-cli",
       "source": "./plugins/annotate-cli",
       "description": "Annotate skill toolbox: one skill per annotation tool (bagel-cli for Neurobagel, pynidm for NIDM, reproschema for instrument schemas, snomed-lookup for clinical codes), plus the offline per-backend check the annotate doer runs first. Most of them validate terms rather than find them, and each says so."
+    },
+    {
+      "name": "heudiconv",
+      "source": "./plugins/heudiconv",
+      "description": "HeuDiConv doer: inspects raw DICOMs in a scratch directory outside the dataset, selects ReproIn or scaffolds a custom heuristic under code/heuristics/ for confirmation, and constructs the second-pass conversion command with inputs, outputs and bindings for the planner's datalad run. Never runs the conversion and never commits."
+    },
+    {
+      "name": "heudiconv-cli",
+      "source": "./plugins/heudiconv-cli",
+      "description": "HeuDiConv skill toolbox, split by pass: heudiconv-inspect runs the first pass into a scratch directory and checks ReproIn naming, heudiconv-heuristic selects reproin or scaffolds code/heuristics/<name>.py, and heudiconv-convert constructs the second-pass command without running it or passing --datalad, plus an offline check for heudiconv and dcm2niix."
     }
   ]
 }
